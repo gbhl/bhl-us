@@ -1,11 +1,5 @@
 ﻿public class WikidataSparqlClient
 {
-    public static class Endpoint
-    {
-        public static readonly string Primary = "https://query.wikidata.org/sparql";
-        public static readonly string Scholarly = "https://query-scholarly.wikidata.org";
-    }
-
     public static async Task<string> SubmitSparqlQueryAndSaveTsvAsync(string endpointUrl, string sparqlQuery)
     {
         string cleanedTsv;

@@ -135,7 +135,7 @@ public class WDHarvestProcessor
 
             // Get author identifiers from Wikidata
             string sparqlQuery = File.ReadAllText(queryFile);
-            string cleanedTsv = WikidataSparqlClient.SubmitSparqlQueryAndSaveTsvAsync(WikidataSparqlClient.Endpoint.Primary, sparqlQuery).GetAwaiter().GetResult();
+            string cleanedTsv = WikidataSparqlClient.SubmitSparqlQueryAndSaveTsvAsync(configParms.SparqlEndpointPrimary, sparqlQuery).GetAwaiter().GetResult();
 
             // Convert the TSV files to a one-id-pair-per-line format
             var idEntries = TSVConverter.ConvertTSVToObjects(bhlEntityType, cleanedTsv);

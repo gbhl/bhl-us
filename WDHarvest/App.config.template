@@ -14,6 +14,9 @@
     <!-- "Quiet" setting takes precedence -->
     <add key="EmailOnError" value="true"/>
 
+    <add key="SparqlEndpointPrimary" value="https://query-next.wikidata.org/"/>
+    <add key="SparqlEndpointSecondary" value="https://query-scholarly-next.wikidata.org/"/>
+
     <!-- Actions to perform -->
     <add key="HarvestTitleIDs" value="true"/>
     <add key="HarvestAuthorIDs" value="true"/>
