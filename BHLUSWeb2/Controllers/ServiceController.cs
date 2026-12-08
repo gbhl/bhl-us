@@ -1,23 +1,19 @@
-﻿using Countersoft.Gemini.Commons.Entity.SLA;
-using MOBOT.BHL.DataObjects;
+﻿using MOBOT.BHL.DataObjects;
 using MOBOT.BHL.OAI2;
 using MOBOT.BHL.Server;
 using MOBOT.BHL.Web.Utilities;
 using MvcThrottle;
-using Newtonsoft.Json;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
-using System.Web.Script.Serialization;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class ServiceController : Controller
+    public class ServiceController : BaseController
     {
         // GET: Service
         public ActionResult GetNameDataSources(string name)

@@ -16,7 +16,7 @@ using System.Web.Mvc;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class ContactController : Controller
+    public class ContactController : BaseController
     {
         // GET: Contact
         [EnableThrottling]

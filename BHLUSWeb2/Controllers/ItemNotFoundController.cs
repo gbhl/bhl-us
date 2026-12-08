@@ -2,7 +2,7 @@
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class ItemNotFoundController : Controller
+    public class ItemNotFoundController : BaseController
     {
         // GET: PageNotFound
         public ActionResult Index()

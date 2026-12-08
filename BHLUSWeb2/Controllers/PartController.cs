@@ -15,7 +15,7 @@ using System.Web.Mvc;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class PartController : Controller
+    public class PartController : BaseController
     {
         int pdfTimeout = 36000000;
 

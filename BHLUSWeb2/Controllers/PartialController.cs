@@ -1,6 +1,5 @@
 ﻿using MOBOT.BHL.DataObjects;
 using MOBOT.BHL.Server;
-using MOBOT.BHL.Web2.Models;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
@@ -8,12 +7,14 @@ using System.Configuration;
 using System.Linq;
 using System.Net;
 using System.Text;
+using System.Web.Caching;
 using System.Web.Mvc;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class PartialController : Controller
+    public class PartialController : BaseController
     {
+        [ChildActionOnly]
         public ActionResult _AlertMessage()
         {
             String alertMessage = String.Empty;
@@ -272,7 +273,8 @@ namespace MOBOT.BHL.Web2.Controllers
             return PartialView();
         }
 
-        public ActionResult _CollectionFeature()
+        [ChildActionOnly]
+        public ActionResult _CollectionFeature(string cssClass = "featurebox")
         {
             Collection collection = GetFeaturedCollection();
 
@@ -287,6 +289,7 @@ namespace MOBOT.BHL.Web2.Controllers
                 ViewBag.CollectionUrl = collection.CollectionURL == string.Empty ? collection.CollectionID.ToString() : collection.CollectionURL;
                 ViewBag.CollectionName = collection.CollectionName;
                 ViewBag.CollectionImageUrl = collection.ImageURL;
+                ViewBag.CssClass = cssClass;
             }
 
             return PartialView();
@@ -334,6 +337,61 @@ namespace MOBOT.BHL.Web2.Controllers
             }
 
             return collection;
+        }
+
+        public ActionResult _BlogFeature()
+        {
+            RssFeedControlVersion2 rssFeed = new RssFeedControlVersion2();
+            rssFeed.FeedLocation = ConfigurationManager.AppSettings["projectUpdatesFeedLocation"];
+            rssFeed.MaxRecords = 3;
+            rssFeed.Target = "_blank";
+            rssFeed.NoItemsFoundText = "No BHL blog items found.";
+            rssFeed.ShowDescription = true;
+            rssFeed.DescriptionLimit = 100;
+            ViewBag.RSSFeed = rssFeed.GetFeed();
+
+            return PartialView();
+        }
+
+        public ActionResult _FlickrFeature()
+        {
+            string[] flickrThumbList = null;
+            string cacheKey = "FlickrThumbnailList";
+            if (HttpContext.Cache[cacheKey] != null)
+            {
+                // Use cached version
+                flickrThumbList = (string[])HttpContext.Cache[cacheKey];
+            }
+            else
+            {
+                if (System.IO.File.Exists(Request.PhysicalApplicationPath + "\\flickrthumbs.txt"))
+                {
+                    flickrThumbList = System.IO.File.ReadAllLines(Request.PhysicalApplicationPath + "\\flickrthumbs.txt");
+                    HttpContext.Cache.Add(cacheKey, flickrThumbList, null, DateTime.Now.AddMinutes(
+                        Convert.ToDouble(ConfigurationManager.AppSettings["FlickrThumbListCacheTime"])),
+                        Cache.NoSlidingExpiration, CacheItemPriority.Normal, null);
+                }
+            }
+
+            // Show the flickr thumbnails
+            if (flickrThumbList != null)
+            {
+                StringBuilder sb = new StringBuilder();
+                sb.Append("<ul>\n");
+                foreach (string flickrThumb in flickrThumbList)
+                {
+                    string[] thumbDetails = flickrThumb.Split('\t');
+                    sb.Append(string.Format(
+                        "<li><a href='/page/{0}' title='{1}'><img alt='Flickr image:{1}' src='/images/flickrthumbs/{2}.jpg'></a></li>\n",
+                        thumbDetails[0],
+                        thumbDetails[2] + " - " + (thumbDetails[3].Length > 0 ? thumbDetails[3] : thumbDetails[4]),
+                        thumbDetails[0]));
+                }
+                sb.Append("</ul>\n");
+                ViewBag.FlickrList = sb.ToString();
+            }
+
+            return PartialView();
         }
 
         public ActionResult _COinSControl()

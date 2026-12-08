@@ -1,18 +1,16 @@
 ﻿using MOBOT.BHL.DataObjects;
 using MOBOT.BHL.Server;
 using MvcThrottle;
-using Nest;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
-using System.Net.Mime;
 using System.Text;
 using System.Web.Mvc;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class RecentController : Controller
+    public class RecentController : BaseController
     {
         [EnableThrottling]
         // GET: Recent

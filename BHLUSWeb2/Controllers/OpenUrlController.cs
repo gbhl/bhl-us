@@ -10,7 +10,7 @@ using System.Web.Mvc;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class OpenUrlController : Controller
+    public class OpenUrlController : BaseController
     {
         [EnableThrottling]
         // GET: Help

@@ -8,7 +8,7 @@ using System.Web.Mvc;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class BibliographyController : Controller
+    public class BibliographyController : BaseController
     {
         [EnableThrottling]
         public ActionResult Index(int? titleid)

@@ -2,7 +2,7 @@
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class TitleUnavailableController : Controller
+    public class TitleUnavailableController : BaseController
     {
         // GET: TitleUnavailable
         public ActionResult Index()

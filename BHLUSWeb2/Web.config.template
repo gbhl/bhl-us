@@ -291,9 +291,9 @@
     </mailSettings>
   </system.net>
   <system.webServer>
-    <httpErrors existingResponse="PassThrough">
-      <remove statusCode="404" subStatusCode="-1" />
-      <error statusCode="404" prefixLanguageFilePath="" path="/404.aspx" responseMode="ExecuteURL" />
+    <httpErrors errorMode="Custom" existingResponse="Replace">
+      <remove statusCode="404" />
+      <error statusCode="404" path="/PageNotFound" responseMode="ExecuteURL" />
     </httpErrors>
     <httpProtocol>
       <customHeaders>

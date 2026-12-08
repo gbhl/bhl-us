@@ -1,35 +1,28 @@
-﻿using System;
-using System.Configuration;
+﻿using MOBOT.BHL.Web2.Models;
+using System;
+using System.Web.Mvc;
 
-namespace MOBOT.BHL.Web2
+namespace MOBOT.BHL.Web2.Controllers
 {
-    public partial class _Default : BasePage
+    public class HomeController : BaseController
     {
-        public int homeHeroImage = 1;
-        public string homeHeroText = "";
-        protected void Page_Load(object sender, EventArgs e)
+        // GET: Home
+        [HttpGet]
+        public ActionResult Index()
         {
-            Master.bodyID = "body-home";
-            Master.harmfulContentBannerVisible = false;
-            
-            rssFeed.FeedLocation = ConfigurationManager.AppSettings["projectUpdatesFeedLocation"];
-
-            // Generate a random number betwee 1 - 9 to be used for home hero image
             Random rand = new Random();
-            homeHeroImage = rand.Next(1, 9);
-            homeHeroText = getAltText(homeHeroImage);
-        }
+            ViewBag.BodyID = "body-home";
+            ViewBag.HideNonHomeContent = true;
+            ViewBag.homeHeroImage = rand.Next(1, 9);
+            ViewBag.homeHeroText = getAltText(ViewBag.homeHeroImage);
 
-        protected void btnSearchSubmit_Click(object sender, EventArgs e)
-        {
-            string searchType = (rdoSearchTypeF.Checked) ? rdoSearchTypeF.Value : rdoSearchTypeC.Value;
-            Response.Redirect(string.Format("~/search?searchTerm={0}&stype={1}", Server.UrlEncode(tbSearchTerm.Text), Server.UrlEncode(searchType)));
+            return View(new HomeModel());
         }
 
         private string getAltText(int index)
         {
-            string[] altTextList = 
-            { 
+            string[] altTextList =
+            {
                 "Dictionnaire universel d'histoire naturelle :.Paris :Chez les editeurs MM. Renard, Martinet et cie, rue et Hotel Mignon, 2 (quartier de l'École-de-Médecine) ; et chez Langlois et Leclercq, rue de la Harpe, 81 ; Victor Masson, Place de l'Ecole-de-Médecin1847-1849.",
                 "Trattatello popolare sui funghi /. Pavia :premiata tipografia fratelli Fusi,1887.",
                 "The quadrupeds of North America,. New York,V.G. Audubon,1851-54..",
@@ -40,12 +33,12 @@ namespace MOBOT.BHL.Web2
                 "Description des reptiles nouveaux ou imparfaitement connus de la collection du Muséum d'histoire naturelle et remarques sur la classification et les caractères des reptiles..[Paris :Muséum d'histoire naturelle]1852-."
             };
 
-            if (index < altTextList.Length + 1 )
+            if (index < altTextList.Length + 1)
             {
-                return altTextList[index-1];
+                return altTextList[index - 1];
             }
 
-            return ""; 
+            return "";
         }
     }
 }

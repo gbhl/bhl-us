@@ -2,7 +2,7 @@
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class ErrorController : Controller
+    public class ErrorController : BaseController
     {
         // GET: Error
         public ActionResult Index()

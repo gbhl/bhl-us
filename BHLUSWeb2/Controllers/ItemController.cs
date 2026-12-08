@@ -20,7 +20,7 @@ using System.Web.UI.WebControls;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class ItemController : Controller
+    public class ItemController : BaseController
     {
         [EnableThrottling]
         [HttpGet]

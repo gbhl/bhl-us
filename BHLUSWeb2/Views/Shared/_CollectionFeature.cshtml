@@ -1,7 +1,7 @@
 ﻿@if (System.Web.Configuration.WebConfigurationManager.AppSettings["ShowFeatureCollection"].ToLower() == "true")
 {
     <div id="FeatureBox2_panCollection" style="display:@ViewBag.CollectionDisplay">
-        <div class="featurebox" id="">
+        <div class="@ViewBag.CssClass" id="">
             <h3>Featured Content</h3>
             <h4>@ViewBag.CollectionName</h4>
             <span class="content">
@@ -16,7 +16,7 @@
 else
 {
     <div id="FeatureBox2_panCollection" style="display:block">
-        <div class="featurebox" id="">
+        <div class="@ViewBag.CssClass" id="">
             <h3>Celebrating 20 Years</h3>
             <h4>Treasures from BHL</h4>
             <span class="content">

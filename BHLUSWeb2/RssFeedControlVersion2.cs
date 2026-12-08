@@ -2,21 +2,18 @@ using RssToolkit;
 using System;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace MOBOT.BHL.Web2
 {
-    public class RssFeedControlVersion2 : UserControl
+    public class RssFeedControlVersion2
     {
         private string feedLocation = "";
-        private int maxRecords = 0;
-        private string noItemsFoundText = "";
-        private string target = "";
+        private int maxRecords = 3;
+        private string noItemsFoundText = "No BHL blog items found.";
+        private string target = "_blank";
         private bool showDescription = true;
-        private bool separateItems = false;
-        private bool showDate = false;
-        private int descriptionLimit = 0;
+        private int descriptionLimit = 100;
 
         public string FeedLocation
         {
@@ -54,16 +51,56 @@ namespace MOBOT.BHL.Web2
             set { descriptionLimit = value; }
         }
 
-        public bool SeparateItems
+        public string GetFeed()
         {
-            get { return separateItems; }
-            set { separateItems = value; }
-        }
+            string feed = "";
 
-        public bool ShowDate
-        {
-            get { return showDate; }
-            set { showDate = value; }
+            try
+            {
+                GenericRssChannel c = GenericRssChannel.LoadChannel(feedLocation);
+                int recordCount = c.Items.Count;
+                if (recordCount == 0)
+                {
+                    //if we didn't find anything, add a message literal and drop out.
+                    feed = NoItemsFoundText;
+                }
+                else
+                {
+                    // limit the number of records to show if needed.
+                    if (MaxRecords > 0 && MaxRecords < recordCount) recordCount = MaxRecords;
+
+                    Literal results = new Literal();
+                    // Probably a more programatic way to build HTML, but risk of added styling
+                    StringBuilder HTMLResults = new StringBuilder();
+                    HTMLResults.Append("<div class=\"rss-items\">");
+                    for (int i = 0; i < recordCount; i++)
+                    {
+                        HTMLResults.Append("<div class=\"rss-item\">");
+                        HTMLResults.Append(String.Format("<a class=\"rss-title\" href=\"{0}\" target=\"{1}\">{2}</a>", c.Items[i]["link"], Target, c.Items[i]["title"]));
+
+                        if (ShowDescription)
+                        {
+                            if (this.DescriptionLimit > 0)
+                            {
+                                HTMLResults.Append(String.Format("<div class=\"rss-description\">{0}</div>", TruncateAtWord(RemoveHtmlTags(c.Items[i]["description"]), this.DescriptionLimit)));
+                            }
+                            else //if description limit is 0, show full description
+                            {
+                                HTMLResults.Append(String.Format("<div class=\"rss-description\">{0}</div>", RemoveHtmlTags(c.Items[i]["description"])));
+                            }
+                        }
+                        HTMLResults.Append("</div>");
+                    }
+                    HTMLResults.Append("</div>");
+                    feed = HTMLResults.ToString();
+                }
+            }
+            catch
+            {
+                feed = "An error occurred while checking the rss feed";
+            }
+
+            return feed;
         }
 
         protected string TruncateAtWord(string input, int length)
@@ -77,71 +114,7 @@ namespace MOBOT.BHL.Web2
 
         string RemoveHtmlTags(string html)
         {
-            return Regex.Replace(html, "<.+?>", string.Empty);            
-        }
-
-        protected override void OnLoad(EventArgs e)
-        {
-            base.OnLoad(e);
-
-            try
-            {
-                GenericRssChannel c = GenericRssChannel.LoadChannel(feedLocation);
-                int recordCount = c.Items.Count;
-                if (recordCount == 0)
-                {
-                    //if we didn't find anything, add a message literal and drop out.
-                    Literal messageLiteral = new Literal();
-                    messageLiteral.Text = NoItemsFoundText;
-                    this.Controls.Add(messageLiteral);
-                    return;
-                }
-                //limit the number of records to show if needed.
-                if (MaxRecords > 0 && MaxRecords < recordCount)
-                    recordCount = MaxRecords;
-
-                Literal results = new Literal();
-                //Probably a more programatic way to build HTML, but risk of added styling
-                StringBuilder HTMLResults = new StringBuilder();
-                HTMLResults.Append("<div class=\"rss-items\">");
-                for (int i = 0; i < recordCount; i++)
-                {
-                    HTMLResults.Append("<div class=\"rss-item\">");
-                    HTMLResults.Append(String.Format("<a class=\"rss-title\" href=\"{0}\" target=\"{1}\">{2}</a>", c.Items[i]["link"],Target,c.Items[i]["title"]));
-
-                    if (showDate)
-                    {
-                        try
-                        {
-                            HTMLResults.Append(String.Format("<span class=\"rss-posted\">{0}</span>", DateTime.Parse(c.Items[i]["pubDate"]).ToShortDateString()));
-                        }
-                        catch
-                        {
-                        }
-                    }
-                    if (ShowDescription)
-                    {
-                        if (this.DescriptionLimit > 0)
-                        {
-                            HTMLResults.Append(String.Format("<div class=\"rss-description\">{0}</div>", TruncateAtWord(RemoveHtmlTags(c.Items[i]["description"]), this.DescriptionLimit)));
-                        }
-                        else //if description limit is 0, show full description
-                        {
-                            HTMLResults.Append(String.Format("<div class=\"rss-description\">{0}</div>", RemoveHtmlTags(c.Items[i]["description"])));
-                        }
-                    }
-                    HTMLResults.Append("</div>");
-                }
-                HTMLResults.Append("</div>");
-                results.Text = HTMLResults.ToString();
-                this.Controls.Add(results);
-            }
-            catch
-            {
-                Literal messageLiteral = new Literal();
-                messageLiteral.Text = "An error occurred while checking the rss feed";
-                this.Controls.Add(messageLiteral);
-            }
+            return Regex.Replace(html, "<.+?>", string.Empty);
         }
     }
 }

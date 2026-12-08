@@ -13,7 +13,7 @@ using System.Web.Mvc;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class DownloadController : Controller
+    public class DownloadController : BaseController
     {
         [EnableThrottling]
         public ActionResult BibTeX()

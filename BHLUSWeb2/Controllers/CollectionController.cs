@@ -7,7 +7,7 @@ using System.Web.Mvc;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class CollectionController : Controller
+    public class CollectionController : BaseController
     {
         // GET: Collection
         public ActionResult Index()

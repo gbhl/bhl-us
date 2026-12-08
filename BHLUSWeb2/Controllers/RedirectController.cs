@@ -3,7 +3,7 @@ using System.Web.Mvc;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class RedirectController : Controller
+    public class RedirectController : BaseController
     {
         // GET: Redirect
         public ActionResult Permissions()

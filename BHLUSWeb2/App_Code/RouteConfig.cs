@@ -10,8 +10,6 @@ namespace MOBOT.BHL.Web2
         {
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
-            routes.MapPageRoute("Default", "", "~/default.aspx");
-
             routes.MapRoute("Contact-Legacy", "feedback.aspx", new { controller = "Contact", action = "Index" });
             routes.MapRoute("Contact", "contact", new { controller = "Contact", action = "Index" });
 
@@ -145,8 +143,10 @@ namespace MOBOT.BHL.Web2
             routes.MapRoute("Error-General", "error", new { controller = "Error", action = "Index" });
 
             // Default route
-            //routes.MapRoute("Default", "{controller}/{action}/{id}", new { controller = "Home", action = "Index", id = UrlParameter.Optional });
-            routes.MapRoute("CatchAll", "{*url}", new { controller = "PageNotFound", action = "Index" });
+            routes.MapRoute("Default-Home-Legacy", "default.aspx", new { controller = "Home", action = "Index" });
+            routes.MapRoute("Default", "{controller}/{action}/{id}", new { controller = "Home", action = "Index", id = UrlParameter.Optional });
+
+            //routes.MapRoute("CatchAll", "{*url}", new { controller = "PageNotFound", action = "Index" });
         }
     }
 }

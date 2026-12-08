@@ -7,7 +7,7 @@ using System.Configuration;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class IIIFController : Controller
+    public class IIIFController : BaseController
     {
         [HttpGet]
         public ActionResult Item(string itemId)

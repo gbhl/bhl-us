@@ -5,14 +5,12 @@ using MvcThrottle;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Linq;
 using System.Web;
-using System.Web.Caching;
 using System.Web.Mvc;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class BrowseController : Controller
+    public class BrowseController : BaseController
     {
         // GET: Browse/Authors
         [EnableThrottling]

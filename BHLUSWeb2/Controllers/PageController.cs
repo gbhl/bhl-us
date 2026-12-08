@@ -10,7 +10,7 @@ using System.Web.Mvc;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class PageController : Controller
+    public class PageController : BaseController
     {
         [EnableThrottling]
         public ActionResult GetPageText(int? pageid)

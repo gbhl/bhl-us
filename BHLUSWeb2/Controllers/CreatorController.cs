@@ -8,7 +8,7 @@ using System.Web.Mvc;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class CreatorController : Controller
+    public class CreatorController : BaseController
     {
         // GET: Creator
         [EnableThrottling]

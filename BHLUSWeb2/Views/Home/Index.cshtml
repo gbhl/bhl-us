@@ -1,0 +1,123 @@
+﻿@model MOBOT.BHL.Web2.Models.HomeModel
+@{
+    ViewBag.Title = "Biodiversity Heritage Library";
+}
+
+@section CSS {
+    <link href="/js/jMyCarousel/jMyCarousel.css?v=2" type="text/css" rel="stylesheet">
+}
+
+<div class="column-wrap" style="position:relative">
+    <div id="promo-home">
+        <div id="heroimage-home"><img title="@ViewBag.homeHeroText" alt="@ViewBag.homeHeroText" src="/images/0@(ViewBag.homeHeroImage)_home_pic_img.png" /></div>
+        <div id="promobox-home" class="featurebox-home">
+            <h3>Help Support <span>BHL</span></h3>
+            <p>BHL's existence depends on the financial support of its patrons. Help us keep this free resource alive!</p>
+            <a class="featurebutton-home" target="_blank" rel="noopener noreferrer" href="@System.Configuration.ConfigurationManager.AppSettings["DonateUrl"]">Ways to Give</a>
+        </div>
+    </div>
+</div>
+<div id="intro-home" class="column-wrap" style="min-height:100px">
+    <div style="padding: 5px 0px">
+        <p class="intro-home-tagline">Inspiring discovery through free access to biodiversity knowledge.</p>
+        <p>The Biodiversity Heritage Library improves research methodology by collaboratively making biodiversity literature openly available to the world as part of a global biodiversity community.</p>
+        <p>Please read BHL&apos;s <a title="harmful content" href="https://about.biodiversitylibrary.org/about/harmful-content">Acknowledgment of Harmful Content</a></p>
+    </div>
+</div>
+
+<form method="get" action="/search">
+    @Html.AntiForgeryToken()
+    <div id="searchbar-home">
+        <div id="searchbox-home" class="column-wrap">
+            <span>Search across books and journals, scientific names, authors and subjects</span>
+            <input name="SearchTerm" type="text" value="" id="SearchTerm" class="field" />
+            <input type="submit" name="btnSearchSubmit" value="submit" id="btnSearchSubmit" class="button" />
+            <div id="searchtype-home">
+                <input name="stype" id="rdoSearchTypeF" type="radio" value="F" checked /> <label for="rdoSearchTypeF">Full-text</label>
+                <input name="stype" id="rdoSearchTypeC" type="radio" value="C" /> <label for="rdoSearchTypeC">Catalog</label>
+                &nbsp;<a target="_blank" rel="noopener noreferrer" style="left:169px" href="https://about.biodiversitylibrary.org/ufaqs/how-do-i-search-the-bhl-collection/"><img src="/images/help.png" alt="Search help" title="What's This?" height="16" width="16" /></a>
+            </div>
+            <a href="/advsearch" class="advsearch-home">advanced search</a>
+        </div>
+    </div>
+</form>
+
+<div id="browsebar-home">
+    <div id="browsebox-home" class="column-wrap">
+        <h2>Browse by:</h2>
+        <ul>
+            <li class="titles"><a class="png_bg" href="/browse/titles/a">Title</a></li>
+            <li class="authors"><a class="png_bg" href="/browse/authors/a">Author</a></li>
+            <li class="year"><a class="png_bg" href="/browse/year">Date</a></li>
+            <li class="collection"><a class="png_bg" href="/browse/collections">Collection</a></li>
+            <li class="contributor"><a class="png_bg" href="/browse/contributors">Contributor</a></li>
+        </ul>
+    </div>
+</div>
+<div id="featured-home" class="column-wrap">
+    @Html.Action("_BlogFeature", "Partial")
+    @Html.Action("_FlickrFeature", "Partial")
+    @Html.Action("_CollectionFeature", "Partial", new { cssClass = "featurebox-home" })
+</div>
+
+@section scripts {
+<script type="text/javascript" src="/js/jMyCarousel/jMyCarousel.js?v=2" language="javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+    $(document).ready(function () {
+        var searchDefaultTexts = ["Search the catalog and full-text", "Search the catalog"];
+
+        $('#SearchTerm')
+            .val(searchDefaultTexts[0])
+            .focus(function () {
+                if ($.inArray($(this).val(), searchDefaultTexts) >= 0) {
+                    $(this).val("");
+                }
+            })
+            .blur(function () {
+                if ($.trim($(this).val()) == "") {
+                    if ($("#rdoSearchTypeF").is(":checked")) $(this).val(searchDefaultTexts[0]);
+                    if ($("#rdoSearchTypeC").is(":checked")) $(this).val(searchDefaultTexts[1]);
+                }
+            });
+
+        $('#rdoSearchTypeF')
+            .change(function () {
+                if ($(this).is(':checked')) {
+                    if ($.inArray($('#SearchTerm').val(), searchDefaultTexts) >= 0) $('#SearchTerm').val(searchDefaultTexts[0]);
+                }
+            });
+
+        $('#rdoSearchTypeC')
+            .change(function () {
+                if ($(this).is(':checked')) {
+                    if ($.inArray($('#SearchTerm').val(), searchDefaultTexts) >= 0) $('#SearchTerm').val(searchDefaultTexts[1]);
+                }
+            });
+
+        $('#btnSearchSubmit').click(function (e) {
+            if ($.inArray($("#SearchTerm").val(), searchDefaultTexts) >= 0) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    });
+//]]>
+</script>
+
+<script type="text/javascript">
+    $(function () {
+        $('.jMyCarousel').jMyCarousel({
+            visible: '1',
+            auto: false,
+            circular: true,
+            eltByElt: true,
+            evtStart: 'mousedown',
+            evtStop: 'mouseup',
+            height: 210,
+            speed: 200
+        });
+    });
+</script>
+
+}

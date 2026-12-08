@@ -89,37 +89,45 @@
                 </span>
             </div>
         </header>
+        @if (!(ViewBag.HideNonHomeContent ?? false))
+        {
         <div class="harmfulcontentbanner">
-            Please read BHL&apos;s <a title="harmful content" href="https://about.biodiversitylibrary.org/about/harmful-content">Acknowledgment of Harmful Content</a>
+            <span>
+                Please read BHL&apos;s <a title="harmful content" href="https://about.biodiversitylibrary.org/about/harmful-content">Acknowledgment of Harmful Content</a>
+            </span>
         </div>
+        }
         @Html.Action("_AlertMessage", "Partial")
         <div id="main">
-            <nav id="content-nav">
-                <div class="column-wrap">
-                    <div id="browsebar">
-                        <h3>Browse by:</h3>
-                        <ul>
-                            <li class="titles first-child"><a class="png_bg" href="/browse/titles/a">Title</a></li>
-                            <li class="authors"><a class="png_bg" href="/browse/authors/a">Author</a></li>
-                            <li class="year"><a class="png_bg" href="/browse/year">Date</a></li>
-                            <li class="collection"><a class="png_bg" href="/browse/collections">Collection</a></li>
-                            <li class="contributor last-child"><a class="png_bg" href="/browse/contributors">Contributor</a></li>
-                        </ul>
+            @if (!(ViewBag.HideNonHomeContent ?? false))
+            {
+                <nav id="content-nav">
+                    <div class="column-wrap">
+                        <div id="browsebar">
+                            <h3>Browse by:</h3>
+                            <ul>
+                                <li class="titles first-child"><a class="png_bg" href="/browse/titles/a">Title</a></li>
+                                <li class="authors"><a class="png_bg" href="/browse/authors/a">Author</a></li>
+                                <li class="year"><a class="png_bg" href="/browse/year">Date</a></li>
+                                <li class="collection"><a class="png_bg" href="/browse/collections">Collection</a></li>
+                                <li class="contributor last-child"><a class="png_bg" href="/browse/contributors">Contributor</a></li>
+                            </ul>
+                        </div>
+                        <div id="searchbar">
+                            <form action="/search" method="get">
+                                <span id="searchbar-searchtype">
+                                    <input name="stype" id="rdoSearchTypeF" type="radio" value="F" style="margin:3px 3px 0px 4px;" checked /> <label for="rdoSearchTypeF">Full-text</label>
+                                    <input name="stype" id="rdoSearchTypeC" type="radio" value="C" style="margin:3px 3px 0px 4px;" /> <label for="rdoSearchTypeC">Catalog</label>
+                                    &nbsp;&nbsp;<a style="margin-top:2px;" target="_blank" rel="noopener noreferrer" href="https://about.biodiversitylibrary.org/ufaqs/how-do-i-search-the-bhl-collection/"><img src="/images/help.png" alt="Search help" title="What's This?" height="16" width="16" /></a>
+                                </span>
+                                <a href="/advsearch" title="Advanced Search">advanced search</a>
+                                <input type="text" class="field" name="searchTerm" id="searchTerm" />
+                                <input type="submit" class="button" id="btnSearchSubmit" value="submit" />
+                            </form>
+                        </div>
                     </div>
-                    <div id="searchbar">
-                        <form action="/search" method="get">
-                            <span id="searchbar-searchtype">
-                                <input name="stype" id="rdoSearchTypeF" type="radio" value="F" style="margin:3px 3px 0px 4px;" checked /> <label for="rdoSearchTypeF">Full-text</label>
-                                <input name="stype" id="rdoSearchTypeC" type="radio" value="C" style="margin:3px 3px 0px 4px;" /> <label for="rdoSearchTypeC">Catalog</label>
-                                &nbsp;&nbsp;<a style="margin-top:2px;" target="_blank" rel="noopener noreferrer" href="https://about.biodiversitylibrary.org/ufaqs/how-do-i-search-the-bhl-collection/"><img src="/images/help.png" alt="Search help" title="What's This?" height="16" width="16" /></a>
-                            </span>
-                            <a href="/advsearch" title="Advanced Search">advanced search</a>
-                            <input type="text" class="field" name="searchTerm" id="searchTerm" />
-                            <input type="submit" class="button" id="btnSearchSubmit" value="submit" />
-                        </form>
-                    </div>
-                </div>
-            </nav>
+                </nav>
+            }
             @RenderBody()
         </div>
     </div>

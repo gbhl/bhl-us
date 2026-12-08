@@ -13,7 +13,7 @@ using System.Web.Mvc;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class ApiController : Controller
+    public class ApiController : BaseController
     {
         #region API3
 

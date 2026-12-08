@@ -10,7 +10,7 @@ using System.Web.Mvc;
 
 namespace MOBOT.BHL.Web2.Controllers
 {
-    public class NameDetailController : Controller
+    public class NameDetailController : BaseController
     {
         // GET: NameDetail
         [EnableThrottling]
