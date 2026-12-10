@@ -34,7 +34,13 @@ namespace MOBOT.BHL.Web2
                 // Log the exception
                 if (ConfigurationManager.AppSettings["LogExceptions"] == "true")
                 {
-                    ExceptionUtility.LogException(exception, "Global.Application_Error");
+                    bool skipLog = false;
+                    if (exception is HttpException)
+                    {
+                        // Don't log 404 errors or validation errors, since they are not really exceptions, but rather a result of a user error.
+                        if (((HttpException)exception).GetHttpCode() == 404 || (exception is HttpRequestValidationException)) skipLog = true;
+                    }
+                    if (!skipLog) ExceptionUtility.LogException(exception, "Global.Application_Error");
                 }
 
                 Response.Clear();
