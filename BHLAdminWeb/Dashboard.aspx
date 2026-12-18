@@ -375,7 +375,7 @@
 					</tr>
 					<tr>
 						<td align="center" runat="server" id="tdApiV2Stats">
-							<a href="/WebStatsDaily.aspx?id={0}&mid=v2" runat="server" id="apiv2StatsLink">API v2</a>
+							<a href="/WebHistory.aspx?id={0}&mid=v2" runat="server" id="apiv2StatsLink">API v2 (Retired)</a>
 						</td>
 					</tr>
 					<tr>

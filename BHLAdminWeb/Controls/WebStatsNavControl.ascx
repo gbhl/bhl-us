@@ -5,17 +5,17 @@
 			<asp:Literal ID="litTitle" runat="server"></asp:Literal>
 		</td>
 	</tr>
-	<tr>
+	<tr runat="server" id="dailyMenu" visible="false">
 		<td class="ItemText">
             <asp:HyperLink ID="dailyLink" runat="server" NavigateUrl="/WebStatsDaily.aspx?id={0}&mid={1}">Daily</asp:HyperLink>
 		</td>
 	</tr>
-	<tr>
+	<tr runat="server" id="hourlyMenu" visible="false">
 		<td class="ItemText">
 			<asp:HyperLink ID="hourlyLink" runat="server" NavigateUrl="/WebStatsHourly.aspx?id={0}&mid={1}">Hourly</asp:HyperLink>
 		</td>
 	</tr>
-	<tr>
+	<tr runat="server" id="ipMenu" visible="false">
 		<td class="ItemText">
 			<asp:HyperLink ID="ipLink" runat="server" NavigateUrl="/WebStatsIP.aspx?id={0}&mid={1}">IP Address</asp:HyperLink>
 		</td>

@@ -131,47 +131,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="alertmsg.txt" />
-    <Content Include="api2\docs\AuthorSearch.xml" />
-    <Content Include="api2\docs\BookSearch.xml" />
-    <Content Include="api2\docs\docs.html" />
-    <Content Include="api2\docs\docs.txt" />
-    <Content Include="api2\docs\GetAuthorParts.xml" />
-    <Content Include="api2\docs\GetAuthorTitles.xml" />
-    <Content Include="api2\docs\GetCollections.xml" />
-    <Content Include="api2\docs\GetInstitutions.xml" />
-    <Content Include="api2\docs\GetItemByIdentifier.xml" />
-    <Content Include="api2\docs\GetItemMetadata.xml" />
-    <Content Include="api2\docs\GetItemPages.xml" />
-    <Content Include="api2\docs\GetItemParts.xml" />
-    <Content Include="api2\docs\GetLanguages.xml" />
-    <Content Include="api2\docs\GetPageMetadata.xml" />
-    <Content Include="api2\docs\GetPageNames.xml" />
-    <Content Include="api2\docs\GetPageOcrText.xml" />
-    <Content Include="api2\docs\GetPartBibTex.xml" />
-    <Content Include="api2\docs\GetPartByIdentifier.xml" />
-    <Content Include="api2\docs\GetPartMetadata.xml" />
-    <Content Include="api2\docs\GetPartNames.xml" />
-    <Content Include="api2\docs\GetPartRIS.xml" />
-    <Content Include="api2\docs\GetStats.xml" />
-    <Content Include="api2\docs\GetSubjectParts.xml" />
-    <Content Include="api2\docs\GetSubjectTitles.xml" />
-    <Content Include="api2\docs\GetTitleBibTex.xml" />
-    <Content Include="api2\docs\GetTitleByIdentifier.xml" />
-    <Content Include="api2\docs\GetTitleItems.xml" />
-    <Content Include="api2\docs\GetTitleMetadata.xml" />
-    <Content Include="api2\docs\GetTitleRIS.xml" />
-    <Content Include="api2\docs\GetUnpublishedItems.xml" />
-    <Content Include="api2\docs\GetUnpublishedParts.xml" />
-    <Content Include="api2\docs\GetUnpublishedTitles.xml" />
-    <Content Include="api2\docs\NameCount.xml" />
-    <Content Include="api2\docs\NameGetDetailName.xml" />
-    <Content Include="api2\docs\NameGetDetailNameBank.xml" />
-    <Content Include="api2\docs\NameList.xml" />
-    <Content Include="api2\docs\NameSearch.xml" />
-    <Content Include="api2\docs\PartSearch.xml" />
-    <Content Include="api2\docs\SubjectSearch.xml" />
-    <Content Include="api2\docs\TitleSearchSimple.xml" />
-    <Content Include="api2\soap.asmx" />
     <Content Include="css\bhl-citation-js.css" />
     <Content Include="css\cookieconsent.css" />
     <Content Include="css\jqgridtheme\images\ui-icons_444444_256x240.png" />
@@ -610,10 +569,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="api2\soap.asmx.cs">
-      <DependentUpon>soap.asmx</DependentUpon>
-      <SubType>Component</SubType>
-    </Compile>
     <Compile Include="App_Code\FilterConfig.cs" />
     <Compile Include="Controllers\ApiController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
@@ -693,10 +648,6 @@
     <Content Include="Site.Master" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\BHLApiDataObjects2\BHLApiDataObjects2.csproj">
-      <Project>{A4039079-6627-4D17-8B92-3B8B73B187E2}</Project>
-      <Name>BHLApiDataObjects2</Name>
-    </ProjectReference>
     <ProjectReference Include="..\BHLApiDataObjects3\BHLApiDataObjects3.csproj">
       <Project>{c5a231c5-6079-4204-b023-ac180388c10a}</Project>
       <Name>BHLApiDataObjects3</Name>
@@ -744,10 +695,6 @@
     <ProjectReference Include="..\NameServiceDAL\BHLApiDAL.csproj">
       <Project>{DB3BF959-1D08-441B-8622-F4E066DE91DC}</Project>
       <Name>BHLApiDAL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\NameServiceDataObjects\BHLApiDataObjects.csproj">
-      <Project>{EF8580AD-4BF2-4143-AAC8-03B8136BF151}</Project>
-      <Name>BHLApiDataObjects</Name>
     </ProjectReference>
     <ProjectReference Include="..\OAI2\OAI2.csproj">
       <Project>{01E14D33-194F-4583-BAE4-0AF91A7BE756}</Project>

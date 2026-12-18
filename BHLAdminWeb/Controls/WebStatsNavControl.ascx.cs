@@ -1,10 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using MOBOT.BHL.Utility;
 
 namespace MOBOT.BHL.AdminWeb.Controls
 {
@@ -46,18 +40,24 @@ namespace MOBOT.BHL.AdminWeb.Controls
                 // Enable/disable menus as appropriate
                 switch (Menu)
                 {
-                    case "v2":
                     case "v3":
                         {
+                            dailyMenu.Visible = true;
+                            hourlyMenu.Visible = true;
+                            ipMenu.Visible = true;
                             userMenu.Visible = true;
                             break;
                         }
                     case "ou":
                         {
+                            dailyMenu.Visible = true;
+                            hourlyMenu.Visible = true;
+                            ipMenu.Visible = true;
                             resultsMenu.Visible = true;
                             break;
                         }
                     case "v1":
+                    case "v2":
                     default:
                         {
                             break;

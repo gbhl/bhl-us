@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace MOBOT.BHL.AdminWeb.Controls {
-    
-    
-    public partial class WebStatsNavControl {
-        
+namespace MOBOT.BHL.AdminWeb.Controls
+{
+
+
+    public partial class WebStatsNavControl
+    {
+
         /// <summary>
         /// litTitle control.
         /// </summary>
@@ -20,7 +22,16 @@ namespace MOBOT.BHL.AdminWeb.Controls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litTitle;
-        
+
+        /// <summary>
+        /// dailyMenu control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlTableRow dailyMenu;
+
         /// <summary>
         /// dailyLink control.
         /// </summary>
@@ -29,7 +40,16 @@ namespace MOBOT.BHL.AdminWeb.Controls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink dailyLink;
-        
+
+        /// <summary>
+        /// hourlyMenu control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlTableRow hourlyMenu;
+
         /// <summary>
         /// hourlyLink control.
         /// </summary>
@@ -38,7 +58,16 @@ namespace MOBOT.BHL.AdminWeb.Controls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink hourlyLink;
-        
+
+        /// <summary>
+        /// ipMenu control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlTableRow ipMenu;
+
         /// <summary>
         /// ipLink control.
         /// </summary>
@@ -47,7 +76,7 @@ namespace MOBOT.BHL.AdminWeb.Controls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink ipLink;
-        
+
         /// <summary>
         /// userMenu control.
         /// </summary>
@@ -56,7 +85,7 @@ namespace MOBOT.BHL.AdminWeb.Controls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlTableRow userMenu;
-        
+
         /// <summary>
         /// userLink control.
         /// </summary>
@@ -65,7 +94,7 @@ namespace MOBOT.BHL.AdminWeb.Controls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink userLink;
-        
+
         /// <summary>
         /// historyLink control.
         /// </summary>
@@ -74,7 +103,7 @@ namespace MOBOT.BHL.AdminWeb.Controls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink historyLink;
-        
+
         /// <summary>
         /// resultsMenu control.
         /// </summary>
@@ -83,7 +112,7 @@ namespace MOBOT.BHL.AdminWeb.Controls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlTableRow resultsMenu;
-        
+
         /// <summary>
         /// resultsLink control.
         /// </summary>

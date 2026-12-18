@@ -33,8 +33,6 @@ namespace MOBOT.BHL.Web2
             routes.MapRoute("DarwinLibraryIndexBrowse", "dl/indexbrowse", new { controller = "DL", action = "IndexBrowse" });
 
             routes.MapRoute("API3", "api3", new { controller = "Api", action = "Api3Handler" });
-            routes.MapRoute("API2-http", "api2/httpQuery.ashx", new { controller = "Api", action = "Api2Handler" });
-            routes.MapRoute("API2", "api2", new { controller = "Api", action = "Api2Handler" });
             routes.MapRoute("ApiGetKey-Legacy", "GetApiKey.aspx", new { controller = "Api", action = "GetKey" });
             routes.MapRoute("ApiGetKey", "api/getkey", new { controller = "Api", action = "GetKey" });
 

@@ -134,7 +134,6 @@
                         <div class="row">
                             <div class="col-md-3 statDetail"><a href="~/Monitor/WebStats">View Overall Stats</a></div>
                             <div class="col-md-3 statDetail"><a href="~/WebStatsDaily.aspx?id=5&mid=v3">View API v3 Stats</a></div>
-                            <div class="col-md-3 statDetail"><a href="~/WebStatsDaily.aspx?id=2&mid=v2">View API v2 Stats</a></div>
                             <div class="col-md-3 statDetail"><a href="~/WebStatsDaily.aspx?id=3&mid=ou">View OpenUrl Stats</a></div>
                         </div>
                     </div>
@@ -147,10 +146,6 @@
                         <div class="row statDetails">
                             <!--<div>API v3</div>-->
                             <div id="api3_chart" class="col-md-12" style="width: 100%; height: 150px; border-style:solid; border-width:1px;border-color:black">show graph here</div>
-                        </div>
-                        <div class="row statDetails">
-                            <!--<div>API v2</div>-->
-                            <div id="api2_chart" class="col-md-12" style="width: 100%; height: 150px; border-style:solid; border-width:1px;border-color:black">show graph here</div>
                         </div>
                         <div class="row statDetails">
                             <!--<div>OpenURL</div>-->
@@ -178,14 +173,6 @@
         drawChart('API v3', 'api3_chart',
             [
                 @foreach (var traffic in Model.api3Traffic)
-                {
-                @:[new Date( @traffic.Year, @(traffic.Month - 1), @traffic.Day, @traffic.Hour, @traffic.Minute, @traffic.Second), @traffic.Requests],
-                }
-            ]
-        );
-        drawChart('API v2', 'api2_chart',
-            [
-                @foreach (var traffic in Model.api2Traffic)
                 {
                 @:[new Date( @traffic.Year, @(traffic.Month - 1), @traffic.Day, @traffic.Hour, @traffic.Minute, @traffic.Second), @traffic.Requests],
                 }

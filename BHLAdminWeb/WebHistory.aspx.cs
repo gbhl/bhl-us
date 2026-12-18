@@ -21,8 +21,17 @@ namespace MOBOT.BHL.AdminWeb
                 int appID = 0;
                 string menuID = Request.QueryString["mid"] ?? string.Empty;
 
-                startDateTextBox.Text = DateTime.Today.Date.AddDays(-365).ToShortDateString();
-                endDateTextBox.Text = DateTime.Today.Date.AddDays(-1).ToShortDateString();
+                if (menuID == "v2")
+                {
+                    startDateTextBox.Text = "5/1/2010";
+                    endDateTextBox.Text = "1/5/2027";
+                }
+                else
+                {
+                    startDateTextBox.Text = DateTime.Today.Date.AddDays(-365).ToShortDateString();
+                    endDateTextBox.Text = DateTime.Today.Date.AddDays(-1).ToShortDateString();
+                }
+
                 if (Int32.TryParse(appIDString, out appID))
                 {
                     fillRequestTypeCombo(appID);
