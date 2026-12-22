@@ -9,11 +9,11 @@ SET NOCOUNT ON
 
 SELECT	ins.InstitutionCode
 INTO	#tmpInstitution
-FROM	dbo.Institution ins WITH (NOLOCK)
-		INNER JOIN dbo.ItemInstitution ii WITH (NOLOCK) ON ins.InstitutionCode = ii.InstitutionCode
-		INNER JOIN dbo.Item it WITH (NOLOCK) ON ii.ItemID = it.ItemID
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON it.ItemID = b.ItemID
-		INNER JOIN dbo.InstitutionRole r WITH (NOLOCK) ON ii.InstitutionRoleID = r.InstitutionRoleID
+FROM	dbo.Institution ins
+		INNER JOIN dbo.ItemInstitution ii ON ins.InstitutionCode = ii.InstitutionCode
+		INNER JOIN dbo.Item it ON ii.ItemID = it.ItemID
+		INNER JOIN dbo.Book b ON it.ItemID = b.ItemID
+		INNER JOIN dbo.InstitutionRole r ON ii.InstitutionRoleID = r.InstitutionRoleID
 WHERE	it.ItemStatusID = 40
 AND		((ins.BHLMemberLibrary = 1 AND @OnlyMemberLibraries = 1) OR	@OnlyMemberLibraries = 0)
 AND		(r.InstitutionRoleName = @InstitutionRoleName OR @InstitutionRoleName IS NULL)
@@ -36,3 +36,5 @@ END
 ELSE BEGIN
 	RETURN -- select successful
 END
+
+GO

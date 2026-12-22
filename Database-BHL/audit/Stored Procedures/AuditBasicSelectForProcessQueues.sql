@@ -43,21 +43,21 @@ UNION
 
 -- Author
 SELECT	AuditBasicID, ab.Operation, EntityName, 'author', EntityKey1 AS AuthorID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
+FROM	audit.AuditBasic ab
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Author'
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'author', n.AuthorID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.AuthorName n WITH (NOLOCK) ON ab.EntityKey1 = n.AuthorNameID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.AuthorName n ON ab.EntityKey1 = n.AuthorNameID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.AuthorName'
 /*
 -- Removed, because Author Identifiers are not indexed for search or included in PDF metadata
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'author', i.AuthorID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.AuthorIdentifier i WITH (NOLOCK) ON ab.EntityKey1 = i.AuthorIdentifierID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.AuthorIdentifier i ON ab.EntityKey1 = i.AuthorIdentifierID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.AuthorIdentifier'
 */
@@ -66,21 +66,21 @@ UNION
 
 -- Name
 SELECT	AuditBasicID, ab.Operation, EntityName, 'nameresolved', ab.EntityKey1 AS NameResolvedID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
+FROM	audit.AuditBasic ab
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName LIKE 'dbo.NameResolved'
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'nameresolved', n.NameResolvedID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.Name n WITH (NOLOCK) ON ab.EntityKey1 = n.NameID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.Name n ON ab.EntityKey1 = n.NameID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName LIKE 'dbo.Name'
 AND		n.NameResolvedID IS NOT NULL
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'nameresolved', n.NameResolvedID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.NamePage np WITH (NOLOCK) ON ab.EntityKey1 = np.NamePageID
-		INNER JOIN dbo.Name n WITH (NOLOCK) ON np.NameID = n.NameID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.NamePage np ON ab.EntityKey1 = np.NamePageID
+		INNER JOIN dbo.Name n ON np.NameID = n.NameID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName LIKE 'dbo.NamePage'
 AND		n.NameResolvedID IS NOT NULL
@@ -89,122 +89,122 @@ UNION
 
 -- Book
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', it.TitleID, ab.EntityKey1 AS ItemID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON ab.EntityKey1 = b.BookID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON b.ItemID = it.ItemID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.Book b ON ab.EntityKey1 = b.BookID
+		INNER JOIN dbo.ItemTitle it ON b.ItemID = it.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName LIKE 'dbo.Book'
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', it.TitleID, b.BookID AS ItemID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON ab.EntityKey1 = it.ItemID
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON it.ItemID = b.ItemID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemTitle it ON ab.EntityKey1 = it.ItemID
+		INNER JOIN dbo.Book b ON it.ItemID = b.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName LIKE 'dbo.Item'
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemInstitution ii WITH (NOLOCK) ON ab.EntityKey1 = ii.ItemInstitutionID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON ii.ItemID = i.ItemID
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON i.ItemID = it.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemInstitution ii ON ab.EntityKey1 = ii.ItemInstitutionID
+		INNER JOIN dbo.Item i ON ii.ItemID = i.ItemID
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.ItemTitle it ON i.ItemID = it.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.ItemInstitution'
 AND		ItemStatusID = 40
 AND		PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemInstitution ii WITH (NOLOCK) ON ab.EntityKey1 = ii.InstitutionCode
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON ii.ItemID = i.ItemID
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON i.ItemID = it.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemInstitution ii ON ab.EntityKey1 = ii.InstitutionCode
+		INNER JOIN dbo.Item i ON ii.ItemID = i.ItemID
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.ItemTitle it ON i.ItemID = it.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Institution'
 AND		ItemStatusID = 40
 AND		PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON ab.EntityKey1 = b.LanguageCode
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON b.ItemID = i.ItemID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON i.ItemID = it.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.Book b ON ab.EntityKey1 = b.LanguageCode
+		INNER JOIN dbo.Item i ON b.ItemID = i.ItemID
+		INNER JOIN dbo.ItemTitle it ON i.ItemID = it.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Language'
 AND		ItemStatusID = 40
 AND		PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemCollection c WITH (NOLOCK) ON ab.EntityKey1 = c.ItemCollectionID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON c.ItemID = i.ItemID
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON i.ItemID = it.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemCollection c ON ab.EntityKey1 = c.ItemCollectionID
+		INNER JOIN dbo.Item i ON c.ItemID = i.ItemID
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.ItemTitle it ON i.ItemID = it.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.ItemCollection'
 AND		ItemStatusID = 40
 AND		PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON ab.EntityKey1 = it.ItemTitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemID
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemTitle it ON ab.EntityKey1 = it.ItemTitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemID
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.ItemTitle'
 AND		ItemStatusID = 40
 AND		Operation <> 'D'
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', EntityKey2 AS TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON ab.EntityKey3 = i.ItemID
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.Item i ON ab.EntityKey3 = i.ItemID
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.ItemTitle'
 AND		Operation = 'D'
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON ab.EntityKey1 = t.TitleID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON t.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.Title t ON ab.EntityKey1 = t.TitleID
+		INNER JOIN dbo.ItemTitle it ON t.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Title'
 AND		i.ItemStatusID = 40
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON ab.EntityKey1 = t.BibliographicLevelID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON t.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.Title t ON ab.EntityKey1 = t.BibliographicLevelID
+		INNER JOIN dbo.ItemTitle it ON t.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.BibliographicLevel'
 AND		i.ItemStatusID = 40
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON ab.EntityKey1 = t.MaterialTypeID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON t.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.Title t ON ab.EntityKey1 = t.MaterialTypeID
+		INNER JOIN dbo.ItemTitle it ON t.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.MaterialType'
 AND		i.ItemStatusID = 40
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.TitleAuthor ta WITH (NOLOCK) ON ab.EntityKey1 = ta.AuthorID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON ta.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemID
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.TitleAuthor ta ON ab.EntityKey1 = ta.AuthorID
+		INNER JOIN dbo.ItemTitle it ON ta.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemID
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Author'
 AND		Operation <> 'E'
@@ -212,37 +212,37 @@ AND		i.ItemStatusID = 40
 AND		t.PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.AuthorName n WITH (NOLOCK) ON ab.EntityKey1 = n.AuthorNameID
-		INNER JOIN dbo.TitleAuthor ta WITH (NOLOCK) ON n.AuthorID = ta.AuthorID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON ta.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.AuthorName n ON ab.EntityKey1 = n.AuthorNameID
+		INNER JOIN dbo.TitleAuthor ta ON n.AuthorID = ta.AuthorID
+		INNER JOIN dbo.ItemTitle it ON ta.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.AuthorName'
 AND		i.ItemStatusID = 40
 AND		t.PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.TitleAuthor ta WITH (NOLOCK) ON ab.EntityKey1 = ta.TitleAuthorID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON ta.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.TitleAuthor ta ON ab.EntityKey1 = ta.TitleAuthorID
+		INNER JOIN dbo.ItemTitle it ON ta.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.TitleAuthor'
 AND		i.ItemStatusID = 40
 AND		t.PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.TitleKeyword tk WITH (NOLOCK) ON ab.EntityKey1 = tk.KeywordID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON tk.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.TitleKeyword tk ON ab.EntityKey1 = tk.KeywordID
+		INNER JOIN dbo.ItemTitle it ON tk.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Keyword'
 AND		Operation <> 'E'
@@ -250,97 +250,97 @@ AND		i.ItemStatusID = 40
 AND		t.PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.TitleKeyword tk WITH (NOLOCK) ON ab.EntityKey1 = tk.TitleKeywordID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON tk.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.TitleKeyword tk ON ab.EntityKey1 = tk.TitleKeywordID
+		INNER JOIN dbo.ItemTitle it ON tk.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.TitleKeyword'
 AND		i.ItemStatusID = 40
 AND		t.PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.TitleCollection tc WITH (NOLOCK) ON ab.EntityKey1 = tc.CollectionID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON tc.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.TitleCollection tc ON ab.EntityKey1 = tc.CollectionID
+		INNER JOIN dbo.ItemTitle it ON tc.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Collection'
 AND		i.ItemStatusID = 40
 AND		t.PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemCollection ic WITH (NOLOCK) ON ab.EntityKey1 = ic.CollectionID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON ic.ItemID = it.ItemID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemCollection ic ON ab.EntityKey1 = ic.CollectionID
+		INNER JOIN dbo.ItemTitle it ON ic.ItemID = it.ItemID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Collection'
 AND		i.ItemStatusID = 40
 AND		t.PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.TitleCollection tc WITH (NOLOCK) ON ab.EntityKey1 = tc.TitleCollectionID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON tc.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.TitleCollection tc ON ab.EntityKey1 = tc.TitleCollectionID
+		INNER JOIN dbo.ItemTitle it ON tc.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.TitleCollection'
 AND		i.ItemStatusID = 40
 AND		t.PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.TitleAssociation ta WITH (NOLOCK) ON ab.EntityKey1 = ta.TitleAssociationID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON ta.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.TitleAssociation ta ON ab.EntityKey1 = ta.TitleAssociationID
+		INNER JOIN dbo.ItemTitle it ON ta.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.TitleAssociation'
 AND		i.ItemStatusID = 40
 AND		t.PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.TitleAssociation ta WITH (NOLOCK) ON ab.EntityKey1 = ta.TitleAssociationTypeID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON ta.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.TitleAssociation ta ON ab.EntityKey1 = ta.TitleAssociationTypeID
+		INNER JOIN dbo.ItemTitle it ON ta.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.TitleAssociationType'
 AND		i.ItemStatusID = 40
 AND		t.PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.TitleVariant tv WITH (NOLOCK) ON ab.EntityKey1 = tv.TitleVariantID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON tv.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.TitleVariant tv ON ab.EntityKey1 = tv.TitleVariantID
+		INNER JOIN dbo.ItemTitle it ON tv.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.TitleVariant'
 AND		i.ItemStatusID = 40
 AND		t.PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.Title_Identifier tid WITH (NOLOCK) ON ab.EntityKey1 = tid.TitleIdentifierID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.Title_Identifier tid ON ab.EntityKey1 = tid.TitleIdentifierID
 		INNER JOIN dbo.Identifier id ON tid.IdentifierID = id.IdentifierID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON tid.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+		INNER JOIN dbo.ItemTitle it ON tid.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Title_Identifier'
 AND		i.ItemStatusID = 40
@@ -351,12 +351,12 @@ AND		id.IdentifierType IN ('ISBN', 'ISSN', 'OCLC', 'DOI')
 -- Removed because DOIs have been moved to the Identifier tables
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.DOI d WITH (NOLOCK) ON ab.EntityKey1 = d.DOIID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON d.EntityID = t.TitleID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON t.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.ItemID = b.ItemID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.DOI d ON ab.EntityKey1 = d.DOIID
+		INNER JOIN dbo.Title t ON d.EntityID = t.TitleID
+		INNER JOIN dbo.ItemTitle it ON t.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.Book b ON i.ItemID = b.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		ab.EntityName = 'dbo.DOI'
 AND		d.DOIEntityTypeID = 10
@@ -365,53 +365,53 @@ AND		t.PublishReady = 1
 */
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.[Page] p WITH (NOLOCK) ON ab.EntityKey1 = p.PageID
-		INNER JOIN dbo.ItemPage ip WITH (NOLOCK) ON p.PageID = ip.PageID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON ip.ItemID = i.ItemID
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.IteMID = b.ItemID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON i.ItemID = it.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.[Page] p ON ab.EntityKey1 = p.PageID
+		INNER JOIN dbo.ItemPage ip ON p.PageID = ip.PageID
+		INNER JOIN dbo.Item i ON ip.ItemID = i.ItemID
+		INNER JOIN dbo.Book b ON i.IteMID = b.ItemID
+		INNER JOIN dbo.ItemTitle it ON i.ItemID = it.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Page'
 AND		i.ItemStatusID = 40
 AND		t.PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.[Page] p WITH (NOLOCK) ON ab.EntityKey1 = p.PageID
-		INNER JOIN dbo.ItemPage ip WITH (NOLOCK) ON p.PageID = ip.PageID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON ip.ItemID = i.ItemID
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.IteMID = b.ItemID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON i.ItemID = it.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.[Page] p ON ab.EntityKey1 = p.PageID
+		INNER JOIN dbo.ItemPage ip ON p.PageID = ip.PageID
+		INNER JOIN dbo.Item i ON ip.ItemID = i.ItemID
+		INNER JOIN dbo.Book b ON i.IteMID = b.ItemID
+		INNER JOIN dbo.ItemTitle it ON i.ItemID = it.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.IndicatedPage'
 AND		i.ItemStatusID = 40
 AND		t.PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.[Page] p WITH (NOLOCK) ON ab.EntityKey1 = p.PageID
-		INNER JOIN dbo.ItemPage ip WITH (NOLOCK) ON p.PageID = ip.PageID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON ip.ItemID = i.ItemID
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.IteMID = b.ItemID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON i.ItemID = it.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.[Page] p ON ab.EntityKey1 = p.PageID
+		INNER JOIN dbo.ItemPage ip ON p.PageID = ip.PageID
+		INNER JOIN dbo.Item i ON ip.ItemID = i.ItemID
+		INNER JOIN dbo.Book b ON i.IteMID = b.ItemID
+		INNER JOIN dbo.ItemTitle it ON i.ItemID = it.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Page_PageType'
 AND		i.ItemStatusID = 40
 AND		t.PublishReady = 1
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'item', t.TitleID, b.BookID, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.Page_PageType ppt WITH (NOLOCK) ON ab.EntityKey1 = ppt.PageTypeID
-		INNER JOIN dbo.[Page] p WITH (NOLOCK) ON ppt.PageID = p.PageID
-		INNER JOIN dbo.ItemPage ip WITH (NOLOCK) ON p.PageID = ip.PageID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON ip.ItemID = i.ItemID
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON i.IteMID = b.ItemID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON i.ItemID = it.ItemID
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.Page_PageType ppt ON ab.EntityKey1 = ppt.PageTypeID
+		INNER JOIN dbo.[Page] p ON ppt.PageID = p.PageID
+		INNER JOIN dbo.ItemPage ip ON p.PageID = ip.PageID
+		INNER JOIN dbo.Item i ON ip.ItemID = i.ItemID
+		INNER JOIN dbo.Book b ON i.IteMID = b.ItemID
+		INNER JOIN dbo.ItemTitle it ON i.ItemID = it.ItemID
+		INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.PageType'
 AND		i.ItemStatusID = 40
@@ -422,60 +422,60 @@ UNION
 -- Segment
 
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', ab.EntityKey1 AS SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
+FROM	audit.AuditBasic ab
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName LIKE 'dbo.Segment'
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.Segment s WITH (NOLOCK) ON ab.EntityKey1 = s.ItemID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.Segment s ON ab.EntityKey1 = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName LIKE 'dbo.Item'
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemAuthor ia WITH (NOLOCK) ON ab.EntityKey1 = ia.AuthorID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemAuthor ia ON ab.EntityKey1 = ia.AuthorID
 		INNER JOIN dbo.vwSegment s ON ia.ItemID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Author'
 AND		s.SegmentStatusID IN (30, 40)
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.AuthorName n WITH (NOLOCK) ON ab.EntityKey1 = n.AuthorNameID
-		INNER JOIN dbo.ItemAuthor ia WITH (NOLOCK) ON ab.EntityKey1 = ia.AuthorID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.AuthorName n ON ab.EntityKey1 = n.AuthorNameID
+		INNER JOIN dbo.ItemAuthor ia ON ab.EntityKey1 = ia.AuthorID
 		INNER JOIN dbo.vwSegment s ON ia.ItemID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.AuthorName'
 AND		s.SegmentStatusID IN (30, 40)
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemAuthor ia WITH (NOLOCK) ON ab.EntityKey1 = ia.ItemAuthorID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemAuthor ia ON ab.EntityKey1 = ia.ItemAuthorID
 		INNER JOIN dbo.vwSegment s ON ia.ItemID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.ItemAuthor'
 AND		s.SegmentStatusID IN (30, 40)
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemKeyword ik WITH (NOLOCK) ON ab.EntityKey1 = ik.KeywordID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemKeyword ik ON ab.EntityKey1 = ik.KeywordID
 		INNER JOIN dbo.vwSegment s ON ik.ItemID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Keyword'
 AND		s.SegmentStatusID IN (30, 40)
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemKeyword sk WITH (NOLOCK) ON ab.EntityKey1 = sk.ItemKeywordID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemKeyword sk ON ab.EntityKey1 = sk.ItemKeywordID
 		INNER JOIN dbo.vwSegment s ON sk.ItemID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.ItemKeyword'
 AND		s.SegmentStatusID IN (30, 40)
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemIdentifier si WITH (NOLOCK) ON ab.EntityKey1 = si.ItemIdentifierID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemIdentifier si ON ab.EntityKey1 = si.ItemIdentifierID
 		INNER JOIN dbo.vwSegment s ON si.ItemID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.ItemIdentifier'
@@ -484,8 +484,8 @@ AND		s.SegmentStatusID IN (30, 40)
 -- Removed because DOIs have been moved to the Identifier tables
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.DOI d WITH (NOLOCK) ON ab.EntityKey1 = d.DOIID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.DOI d ON ab.EntityKey1 = d.DOIID
 		INNER JOIN dbo.vwSegment s ON d.EntityID = s.SegmentID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		ab.EntityName = 'dbo.DOI'
@@ -494,86 +494,86 @@ AND		s.SegmentStatusID IN (30, 40)
 */
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON ab.EntityKey1 = t.TitleID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON t.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemID
-		INNER JOIN dbo.ItemRelationship ir WITH (NOLOCK) ON i.ItemID = ir.ParentID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.Title t ON ab.EntityKey1 = t.TitleID
+		INNER JOIN dbo.ItemTitle it ON t.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemID
+		INNER JOIN dbo.ItemRelationship ir ON i.ItemID = ir.ParentID
 		INNER JOIN dbo.vwSegment s ON ir.ChildID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Title'
 AND		s.SegmentStatusID IN (30, 40)
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON ab.EntityKey1 = t.MaterialTypeID
-		INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON t.TitleID = it.TitleID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON it.ItemID = i.ItemiD
-		INNER JOIN dbo.ItemRelationship ir WITH (NOLOCK) ON i.ItemID = ir.ParentID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.Title t ON ab.EntityKey1 = t.MaterialTypeID
+		INNER JOIN dbo.ItemTitle it ON t.TitleID = it.TitleID
+		INNER JOIN dbo.Item i ON it.ItemID = i.ItemiD
+		INNER JOIN dbo.ItemRelationship ir ON i.ItemID = ir.ParentID
 		INNER JOIN dbo.vwSegment s ON ir.ChildID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.MaterialType'
 AND		s.SegmentStatusID IN (30, 40)
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemInstitution si WITH (NOLOCK) ON ab.EntityKey1 = si.ItemInstitutionID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemInstitution si ON ab.EntityKey1 = si.ItemInstitutionID
 		INNER JOIN dbo.vwSegment s ON si.ItemID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.SegmentInstitution'
 AND		s.SegmentStatusID IN (30, 40)
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemInstitution si WITH (NOLOCK) ON ab.EntityKey1 = si.InstitutionCode
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemInstitution si ON ab.EntityKey1 = si.InstitutionCode
 		INNER JOIN dbo.vwSegment s ON si.ItemID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Institution'
 AND		s.SegmentStatusID IN (30, 40)
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.vwSegment s WITH (NOLOCK) ON ab.EntityKey1 = s.LanguageCode
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.vwSegment s ON ab.EntityKey1 = s.LanguageCode
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Language'
 AND		s.SegmentStatusID IN (30, 40)
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemPage ip WITH (NOLOCK) ON ab.EntityKey1 = ip.ItemPageID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemPage ip ON ab.EntityKey1 = ip.ItemPageID
 		INNER JOIN dbo.vwSegment s ON ip.ItemID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.ItemPage'
 AND		s.SegmentStatusID IN (30, 40)
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemPage ip WITH (NOLOCK) ON ab.EntityKey1 = ip.PageID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemPage ip ON ab.EntityKey1 = ip.PageID
 		INNER JOIN dbo.vwSegment s ON ip.ItemID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Page'
 AND		s.SegmentStatusID IN (30, 40)
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemPage ip WITH (NOLOCK) ON ab.EntityKey1 = ip.PageID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemPage ip ON ab.EntityKey1 = ip.PageID
 		INNER JOIN dbo.vwSegment s ON ip.ItemID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.IndicatedPage'
 AND		s.SegmentStatusID IN (30, 40)
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.ItemPage ip WITH (NOLOCK) ON ab.EntityKey1 = ip.PageID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.ItemPage ip ON ab.EntityKey1 = ip.PageID
 		INNER JOIN dbo.vwSegment s ON ip.ItemID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.Page_PageType'
 AND		s.SegmentStatusID IN (30, 40)
 UNION
 SELECT	AuditBasicID, ab.Operation, EntityName, 'segment', s.SegmentID, NULL, 'Search' AS [Queue], AuditDate
-FROM	audit.AuditBasic ab WITH (NOLOCK)
-		INNER JOIN dbo.Page_PageType ppt WITH (NOLOCK) ON ab.EntityKey1 = ppt.PageTypeID
-		INNER JOIN dbo.ItemPage ip WITH (NOLOCK) ON ppt.pageID = ip.PageID
+FROM	audit.AuditBasic ab
+		INNER JOIN dbo.Page_PageType ppt ON ab.EntityKey1 = ppt.PageTypeID
+		INNER JOIN dbo.ItemPage ip ON ppt.pageID = ip.PageID
 		INNER JOIN dbo.vwSegment s ON ip.ItemID = s.ItemID
 WHERE	(AuditDate > @StartDate AND AuditDate <= @EndDate)
 AND		EntityName = 'dbo.PageType'
@@ -713,15 +713,15 @@ GROUP BY
 UPDATE	#Reduced
 SET		Operation = 'delete'
 FROM	#Reduced r
-		INNER JOIN dbo.Title t WITH (NOLOCK) ON r.EntityID1 = t.TitleID
+		INNER JOIN dbo.Title t ON r.EntityID1 = t.TitleID
 WHERE	r.IndexEntity = 'item'
 AND		t.PublishReady = 0
 
 UPDATE	#Reduced
 SET		Operation = 'delete'
 FROM	#Reduced r
-		INNER JOIN dbo.Book b WITH (NOLOCK) ON r.EntityID2 = b.BookID
-		INNER JOIN dbo.Item i WITH (NOLOCK) ON b.ItemID = i.ItemID
+		INNER JOIN dbo.Book b ON r.EntityID2 = b.BookID
+		INNER JOIN dbo.Item i ON b.ItemID = i.ItemID
 WHERE	r.IndexEntity = 'item'
 AND		i.ItemStatusID <> 40
 
@@ -732,10 +732,10 @@ WHERE	IndexEntity = 'item'
 AND		EntityID2 IN (
 			SELECT	r.EntityID2
 			FROM	#Reduced r
-					INNER JOIN dbo.Book b WITH (NOLOCK) ON r.EntityID2 = b.BookID
-					INNER JOIN dbo.Item i WITH (NOLOCK) ON b.ItemID = i.ItemID
-					INNER JOIN dbo.ItemTitle it WITH (NOLOCK) ON i.ItemID = it.ItemID
-					INNER JOIN dbo.Title t WITH (NOLOCK) ON it.TitleID = t.TitleID
+					INNER JOIN dbo.Book b ON r.EntityID2 = b.BookID
+					INNER JOIN dbo.Item i ON b.ItemID = i.ItemID
+					INNER JOIN dbo.ItemTitle it ON i.ItemID = it.ItemID
+					INNER JOIN dbo.Title t ON it.TitleID = t.TitleID
 			WHERE	r.IndexEntity = 'item'
 			AND		i.ItemStatusID = 40
 			GROUP BY r.EntityID2 HAVING SUM(CONVERT(smallint, t.PublishReady)) = 0
@@ -744,14 +744,14 @@ AND		EntityID2 IN (
 UPDATE	#Reduced
 SET		Operation = 'delete'
 FROM	#Reduced r
-		INNER JOIN dbo.vwSegment s WITH (NOLOCK) ON r.EntityID1 = s.SegmentID
+		INNER JOIN dbo.vwSegment s ON r.EntityID1 = s.SegmentID
 WHERE	r.IndexEntity = 'segment'
 AND		s.SegmentStatusID NOT IN (30, 40)
 
 UPDATE	#Reduced
 SET		Operation = 'delete'
 FROM	#Reduced r
-		INNER JOIN dbo.Author a WITH (NOLOCK) ON r.EntityID1 = a.AuthorID
+		INNER JOIN dbo.Author a ON r.EntityID1 = a.AuthorID
 WHERE	r.IndexEntity = 'author'
 AND		a.IsActive = 0
 
@@ -762,7 +762,7 @@ WHERE	IndexEntity = 'nameresolved'
 AND		EntityID1 IN (
 			SELECT	r.EntityID1
 			FROM	#Reduced r
-					INNER JOIN dbo.Name n WITH (NOLOCK) ON r.EntityID1 = n.NameResolvedID
+					INNER JOIN dbo.Name n ON r.EntityID1 = n.NameResolvedID
 			WHERE	r.IndexEntity = 'nameresolved'
 			GROUP BY r.EntityID1 HAVING SUM(n.IsActive) = 0
 			)
@@ -772,8 +772,8 @@ AND		EntityID1 IN (
 UPDATE	#Reduced
 SET		Operation = 'delete'
 FROM	#Reduced r
-		LEFT JOIN dbo.TitleKeyword tk WITH (NOLOCK) ON r.EntityID1 = tk.KeywordID
-		LEFT JOIN dbo.ItemKeyword ik WITH (NOLOCK) ON r.EntityID1 = ik.KeywordID
+		LEFT JOIN dbo.TitleKeyword tk ON r.EntityID1 = tk.KeywordID
+		LEFT JOIN dbo.ItemKeyword ik ON r.EntityID1 = ik.KeywordID
 WHERE	r.IndexEntity = 'keyword'
 AND		tk.TitleKeywordID IS NULL
 AND		ik.ItemKeywordID IS NULL
@@ -781,8 +781,8 @@ AND		ik.ItemKeywordID IS NULL
 UPDATE	#Reduced
 SET		Operation = 'delete'
 FROM	#Reduced r
-		LEFT JOIN dbo.TitleAuthor ta WITH (NOLOCK) ON r.EntityID1 = ta.AuthorID
-		LEFT JOIN dbo.ItemAuthor ia WITH (NOLOCK) ON r.EntityID1 = ia.AuthorID
+		LEFT JOIN dbo.TitleAuthor ta ON r.EntityID1 = ta.AuthorID
+		LEFT JOIN dbo.ItemAuthor ia ON r.EntityID1 = ia.AuthorID
 WHERE	r.IndexEntity = 'author'
 AND		ta.TitleAuthorID IS NULL
 AND		ia.ItemAuthorID IS NULL
@@ -793,8 +793,8 @@ WHERE	IndexEntity = 'nameresolved'
 AND		EntityID1 IN (
 			SELECT	r.EntityID1
 			FROM	#Reduced r
-					INNER JOIN dbo.Name n WITH (NOLOCK) ON r.EntityID1 = n.NameResolvedID
-					LEFT JOIN dbo.NamePage np WITH (NOLOCK) ON n.NameID = np.NameID
+					INNER JOIN dbo.Name n ON r.EntityID1 = n.NameResolvedID
+					LEFT JOIN dbo.NamePage np ON n.NameID = np.NameID
 			WHERE	r.IndexEntity = 'nameresolved'
 			GROUP BY r.EntityID1 HAVING SUM(CASE WHEN np.NamePageID IS NOT NULL THEN 1 ELSE 0 END) = 0
 			)

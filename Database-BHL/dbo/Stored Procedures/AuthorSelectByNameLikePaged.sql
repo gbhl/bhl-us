@@ -13,21 +13,21 @@ SET NOCOUNT ON
 
 SELECT @TotalAuthors = COUNT(DISTINCT AuthorID) FROM (
 	SELECT	a.AuthorID
-	FROM	dbo.AuthorName n WITH (NOLOCK)
-			INNER JOIN dbo.Author a WITH (NOLOCK) ON n.AuthorID = a.AuthorID
-			INNER JOIN dbo.TitleAuthor ta WITH (NOLOCK) ON a.AuthorID = ta.AuthorID
-			INNER JOIN dbo.Title t WITH (NOLOCK) ON ta.TitleID = t.TitleID
+	FROM	dbo.AuthorName n
+			INNER JOIN dbo.Author a ON n.AuthorID = a.AuthorID
+			INNER JOIN dbo.TitleAuthor ta ON a.AuthorID = ta.AuthorID
+			INNER JOIN dbo.Title t ON ta.TitleID = t.TitleID
 	WHERE	a.IsActive = 1
 	AND		n.IsPreferredName = 1
 	AND		t.PublishReady = 1
 	AND		n.FullName LIKE (@StartsWith + '%')
 	UNION
 	SELECT	a.AuthorID
-	FROM	dbo.Author a WITH (NOLOCK)
-			INNER JOIN dbo.AuthorName n WITH (NOLOCK) ON a.AuthorID = n.AuthorID
-			INNER JOIN dbo.ItemAuthor ia WITH (NOLOCK) ON a.AuthorID = ia.AuthorID
-			INNER JOIN dbo.Item i WITH (NOLOCK) ON ia.ItemID = i.ItemID
-			INNER JOIN dbo.Segment s WITH (NOLOCK) ON i.ItemID = s.ItemID
+	FROM	dbo.Author a
+			INNER JOIN dbo.AuthorName n ON a.AuthorID = n.AuthorID
+			INNER JOIN dbo.ItemAuthor ia ON a.AuthorID = ia.AuthorID
+			INNER JOIN dbo.Item i ON ia.ItemID = i.ItemID
+			INNER JOIN dbo.Segment s ON i.ItemID = s.ItemID
 	WHERE	i.ItemStatusID IN (30, 40)
 	AND		a.IsActive = 1
 	AND		n.IsPreferredName = 1
@@ -40,10 +40,10 @@ INSERT		#Author
 SELECT		a.AuthorID,
 			ISNULL(n.FullName, '') + ISNULL(Numeration, '') + ISNULL(Unit, '') + ISNULL(a.Title, '') +
 			ISNULL(Location, '') + ISNULL(n.FullerForm, '') + ISNULL(StartDate,  '') + ISNULL(EndDate, '') AS Sort
-FROM		dbo.AuthorName n WITH (NOLOCK)
-			INNER JOIN dbo.Author a WITH (NOLOCK) ON n.AuthorID = a.AuthorID
-			INNER JOIN dbo.TitleAuthor ta WITH (NOLOCK) ON a.AuthorID = ta.AuthorID
-			INNER JOIN dbo.Title t WITH (NOLOCK) ON ta.TitleID = t.TitleID
+FROM		dbo.AuthorName n
+			INNER JOIN dbo.Author a ON n.AuthorID = a.AuthorID
+			INNER JOIN dbo.TitleAuthor ta ON a.AuthorID = ta.AuthorID
+			INNER JOIN dbo.Title t ON ta.TitleID = t.TitleID
 WHERE		a.IsActive = 1
 AND			n.IsPreferredName = 1
 AND			t.PublishReady = 1
@@ -52,11 +52,11 @@ UNION
 SELECT		a.AuthorID,
 			ISNULL(n.FullName, '') + ISNULL(Numeration, '') + ISNULL(Unit, '') + ISNULL(a.Title, '') +
 			ISNULL(Location, '') + ISNULL(n.FullerForm, '') + ISNULL(StartDate,  '') + ISNULL(EndDate, '') AS Sort
-FROM		dbo.Author a WITH (NOLOCK) 
-			INNER JOIN dbo.AuthorName n WITH (NOLOCK) ON a.AuthorID = n.AuthorID
-			INNER JOIN dbo.ItemAuthor ia WITH (NOLOCK) ON a.AuthorID = ia.AuthorID
-			INNER JOIN dbo.Item i WITH (NOLOCK) ON ia.ItemID = i.ItemID
-			INNER JOIN dbo.Segment s WITH (NOLOCK) ON i.ItemID = s.ItemID
+FROM		dbo.Author a 
+			INNER JOIN dbo.AuthorName n ON a.AuthorID = n.AuthorID
+			INNER JOIN dbo.ItemAuthor ia ON a.AuthorID = ia.AuthorID
+			INNER JOIN dbo.Item i ON ia.ItemID = i.ItemID
+			INNER JOIN dbo.Segment s ON i.ItemID = s.ItemID
 WHERE		i.ItemStatusID IN (30, 40)
 AND			a.IsActive = 1
 AND			n.IsPreferredName = 1
@@ -77,8 +77,8 @@ SELECT	a.AuthorID,
 		a.EndDate,
 		a.IsActive
 FROM	#Author t 
-		INNER JOIN dbo.Author a WITH (NOLOCK) ON t.AuthorID = a.AuthorID
-		INNER JOIN dbo.AuthorName n WITH (NOLOCK) ON a.AuthorID = n.AuthorID
+		INNER JOIN dbo.Author a ON t.AuthorID = a.AuthorID
+		INNER JOIN dbo.AuthorName n ON a.AuthorID = n.AuthorID
 WHERE	n.IsPreferredName = 1
 ORDER BY
 		FullName,
