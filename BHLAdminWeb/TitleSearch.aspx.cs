@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
@@ -49,13 +50,6 @@ namespace MOBOT.BHL.AdminWeb
 			else
 			{
 				pagingUserControl.Visible = false;
-
-                BHLProvider bp = new BHLProvider();
-
-                List<Institution> institutions = bp.InstituationSelectAll();
-
-                listInstitutions.DataSource = institutions;
-                listInstitutions.DataBind();
             }
 
             String redirect = Request.QueryString["redir"] as String;
@@ -240,7 +234,8 @@ namespace MOBOT.BHL.AdminWeb
                     List<String> files = new List<String>();
 
                     // Get the identifier for this import batch
-                    MarcImportBatch batch = provider.MarcImportBatchInsertAuto(fileUpload.FileName, listInstitutions.SelectedValue);
+                    int userId = Helper.GetCurrentUserUID(new HttpRequestWrapper(Request));
+                    MarcImportBatch batch = provider.MarcImportBatchInsertAuto(fileUpload.FileName, null, userId);
 
                     String filePath = String.Format(ConfigurationManager.AppSettings["MarcUploadPath"], batch.MarcImportBatchID.ToString(), fileUpload.FileName);
                     String xmlFilePath = filePath + ".xml";
@@ -250,74 +245,53 @@ namespace MOBOT.BHL.AdminWeb
 
                     // --- Process the file ---
 
-                    int result = 0;
-                    if (rdoType.SelectedValue == "1")   // MRC file
+                    // Extract the MARC record(s) from the MARCXML file into individual MARCXML
+                    // files.  Even if the original fine contains only a single MARC record,
+                    // this action will remove any extra headers (OAI, etc) that might be
+                    // contained in the file.
+                    xmlFilePath = filePath;
+                    String xmlString = File.ReadAllText(xmlFilePath);
+                    String recordStartTag = String.Empty;
+                    String recordEndTag = String.Empty;
+                    if (xmlString.Contains("<marc:record"))
                     {
-                        // Convert MARC21 to MARCXML
-                        throw new NotImplementedException();
-                    }
-                    else // MARCXML file
-                    {
-                        xmlFilePath = filePath;
-                    }
-
-                    if (result >= 0)
-                    {
-                        // Marc conversion OK
-
-                        // Extract the MARC record(s) from the MARCXML file into individual MARCXML
-                        // files.  Even if the original fine contains only a single MARC record,
-                        // this action will remove any extra headers (OAI, etc) that might be
-                        // contained in the file.
-                        String xmlString = File.ReadAllText(xmlFilePath);
-                        String recordStartTag = String.Empty;
-                        String recordEndTag = String.Empty;
-                        if (xmlString.Contains("<marc:record"))
-                        {
-                            recordStartTag = "<marc:record";
-                            recordEndTag = "</marc:record>";
-                        }
-                        else
-                        {
-                            recordStartTag = "<record";
-                            recordEndTag = "</record>";
-                        }
-
-                        // Get the endpoints of the first record
-                        int recordCount = 1;
-                        int startPos = xmlString.IndexOf(recordStartTag, StringComparison.InvariantCultureIgnoreCase);
-                        int endPos = xmlString.IndexOf(recordEndTag, StringComparison.InvariantCultureIgnoreCase);
-                        while (startPos != -1)
-                        {
-                            // Get the record
-                            String recordString = xmlString.Substring(startPos, endPos + recordEndTag.Length - startPos);
-
-                            // Add namespace declarations
-                            recordString = recordString.Replace("<record>", "<record xmlns=\"http://www.loc.gov/MARC21/slim\">");
-                            recordString = recordString.Replace("<marc:record>", "<marc:record xmlns:marc=\"http://www.loc.gov/MARC21/slim\">");
-
-                            // Write record to a file
-                            File.WriteAllText(filePath + "." + recordCount.ToString() + ".xml", recordString);
-                            files.Add(filePath + "." + recordCount.ToString() + ".xml");
-                            recordCount++;
-
-                            // Find the endpoints of the next record
-                            startPos = xmlString.IndexOf(recordStartTag, endPos + recordEndTag.Length, StringComparison.InvariantCultureIgnoreCase);
-                            endPos = xmlString.IndexOf(recordEndTag, endPos + recordEndTag.Length, StringComparison.InvariantCultureIgnoreCase);
-                        }
+                        recordStartTag = "<marc:record";
+                        recordEndTag = "</marc:record>";
                     }
                     else
                     {
-                        // Present error message to user
-                        errorControl.AddErrorText("Error converting MARC: " + result.ToString());
-                        errorControl.Visible = true;
+                        recordStartTag = "<record";
+                        recordEndTag = "</record>";
+                    }
+
+                    // Get the endpoints of the first record
+                    int recordCount = 1;
+                    int startPos = xmlString.IndexOf(recordStartTag, StringComparison.InvariantCultureIgnoreCase);
+                    int endPos = xmlString.IndexOf(recordEndTag, StringComparison.InvariantCultureIgnoreCase);
+                    while (startPos != -1)
+                    {
+                        // Get the record
+                        String recordString = xmlString.Substring(startPos, endPos + recordEndTag.Length - startPos);
+
+                        // Add namespace declarations
+                        recordString = recordString.Replace("<record>", "<record xmlns=\"http://www.loc.gov/MARC21/slim\">");
+                        recordString = recordString.Replace("<marc:record>", "<marc:record xmlns:marc=\"http://www.loc.gov/MARC21/slim\">");
+
+                        // Write record to a file
+                        File.WriteAllText(filePath + "." + recordCount.ToString() + ".xml", recordString);
+                        files.Add(filePath + "." + recordCount.ToString() + ".xml");
+                        recordCount++;
+
+                        // Find the endpoints of the next record
+                        startPos = xmlString.IndexOf(recordStartTag, endPos + recordEndTag.Length, StringComparison.InvariantCultureIgnoreCase);
+                        endPos = xmlString.IndexOf(recordEndTag, endPos + recordEndTag.Length, StringComparison.InvariantCultureIgnoreCase);
                     }
 
                     // For each of the files in the "files" list, parse the MARCXML
                     // into database records.
                     foreach (String file in files)
                     {
-                        this.HarvestMarcData(file, batch.MarcImportBatchID, listInstitutions.SelectedValue);
+                        this.HarvestMarcData(file, batch.MarcImportBatchID, null);
                     }
 
                     // Try to match the just imported MARC records to existing BHL titles

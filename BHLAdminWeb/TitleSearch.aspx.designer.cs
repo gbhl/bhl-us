@@ -186,24 +186,6 @@ namespace MOBOT.BHL.AdminWeb
         protected global::System.Web.UI.WebControls.FileUpload fileUpload;
 
         /// <summary>
-        /// rdoType control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RadioButtonList rdoType;
-
-        /// <summary>
-        /// listInstitutions control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList listInstitutions;
-
-        /// <summary>
         /// importButton control.
         /// </summary>
         /// <remarks>

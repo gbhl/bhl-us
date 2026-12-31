@@ -3,6 +3,8 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContentPlaceHolder" runat="server">
     <br />
     <a href="/">&lt; Return to Dashboard</a><br />
+    <a href="/TitleSearch.aspx">&lt; Go to Title Search/Import</a><br />
+    <a href="/Report/TitleImportHistory">&lt; Go to Title Import History</a><br />
     <br />
 	<span class="pageHeader">Title Import Results</span><hr />
 	<mobot:ErrorControl runat="server" id="errorControl" Visible="false"></mobot:ErrorControl>

@@ -1,0 +1,105 @@
+﻿@model MOBOT.BHL.AdminWeb.Models.TitleImportHistoryModel
+@section Javascript
+{
+<script src="@Url.Content(System.Configuration.ConfigurationManager.AppSettings["jQueryDataTablesPath"])" type="text/javascript"></script>
+<script type="text/javascript" charset="utf-8">
+    $(document).ready(function() {
+        $('#recordlist').dataTable( {
+            "bProcessing": true,
+            "bFilter": false,
+            "bLengthChange": false,
+            "iDisplayLength": 20,
+            "sDom": '<"H"lfr>t<"F"ip>',
+            "sPaginationType": "full_numbers"
+            ,"aoColumns": [
+                null,
+                null,
+                null,
+                { "bSortable": false },
+                { "bSortable": false },
+                { "bSortable": false },
+                { "bSortable": false },
+                { "bSortable": false }
+            ]
+            ,"aaSorting": [[2,'desc']]
+        } );
+    } );
+</script>
+}
+@section CSS
+{
+    <link href="@Url.Content(System.Configuration.ConfigurationManager.AppSettings["jQueryDataTablesCSSPath"])" rel="stylesheet" type="text/css" />
+}
+@{
+    ViewBag.Title = "Title Import History";
+}
+
+<p>
+    <a href="/">< Return to Dashboard</a><br />
+</p>
+<span class="pageHeader">@ViewBag.Title</span>
+<hr />
+<br />
+
+@using (Html.BeginForm(null, null, FormMethod.Post))
+{
+
+    <div style="margin-bottom:10px">
+        <div>User: @Html.DropDownListFor(m => m.User, new SelectList(ViewBag.UserList, "Key", "Value"), "-- All --")</div>
+        <div>Dates: @Html.DropDownListFor(m => m.ReportDateRange, new SelectList(ViewBag.ReportDateRangeList, "key", "value", "1"), "-- All --")</div>
+        <div><input type="submit" name="btnShow" id="btnShow" value="Update" /></div>
+    </div>
+
+    <table cellpadding="0" cellspacing="0" border="0" class="display" id="recordlist" style="width:100%">
+        <thead>
+            <tr>
+                <th colspan="3" style="border-bottom:0px"></th>
+                <th colspan="5" style="border-bottom:0px">Records</th>
+            </tr>
+            <tr>
+                <th width="30%">Filename</th>
+                <th width="30%">User</th>
+                <th width="15%">Date</th>
+                <th width="5%">Total</th>
+                <th width="5%">New</th>
+                <th width="5%">Resolved</th>
+                <th width="5%">Imported</th>
+                <th width="5%">Error</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (MOBOT.BHL.DataObjects.MarcImportBatch importFile in Model.ImportFileList)
+            {
+                <tr>
+                    <td><a href="/titleimport.aspx?id=@importFile.MarcImportBatchID">@importFile.FileName</a></td>
+                    <td>@importFile.CreationUser</td>
+                    <td>@importFile.CreationDate.ToString("yyyy/MM/dd HH:mm:ss")</td>
+                    <td class="importHistAlign">@importFile.Total</td>
+                    <td class="importHistAlign">@importFile.NewBatch</td>
+                    <td class="importHistAlign">@importFile.PendingImport</td>
+                    <td class="importHistAlign">@importFile.Complete</td>
+                    <td class="importHistAlign">@importFile.Error</td>
+                </tr>
+            }
+
+        </tbody>
+        <tfoot>
+            <tr>
+                <th>Filename</th>
+                <th>User</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>New</th>
+                <th>Resolved</th>
+                <th>Imported</th>
+                <th>Error</th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-top:0px"></th>
+                <th colspan="5" style="border-top:0px">Records</th>
+            </tr>
+        </tfoot>
+    </table>
+
+}

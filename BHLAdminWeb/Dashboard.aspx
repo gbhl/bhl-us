@@ -416,7 +416,7 @@
 					</tr>
 					<tr>
 					    <td align="center" runat="server" id="tdRptTitleImportHistory">
-					        <a href="TitleImportHistory.aspx">Title Import History</a>
+					        <a href="/Report/TitleImportHistory">Title Import History</a>
 					    </td>
 					</tr>
 					<tr>

@@ -1,5 +1,5 @@
 
-// Generated 1/5/2021 3:26:08 PM
+// Generated 12/31/2026 9:49:09 AM
 // Do not modify the contents of this code file.
 // This abstract class __MarcImportBatch is based upon dbo.MarcImportBatch.
 
@@ -49,15 +49,18 @@ namespace MOBOT.BHL.DataObjects
 		/// <param name="fileName"></param>
 		/// <param name="institutionCode"></param>
 		/// <param name="creationDate"></param>
+		/// <param name="creationUserID"></param>
 		public __MarcImportBatch(int marcImportBatchID, 
 			string fileName, 
 			string institutionCode, 
-			DateTime creationDate) : this()
+			DateTime creationDate, 
+			int? creationUserID) : this()
 		{
 			_MarcImportBatchID = marcImportBatchID;
 			FileName = fileName;
 			InstitutionCode = institutionCode;
 			CreationDate = creationDate;
+			CreationUserID = creationUserID;
 		}
 		
 		#endregion Constructors
@@ -102,6 +105,11 @@ namespace MOBOT.BHL.DataObjects
 					case "CreationDate" :
 					{
 						_CreationDate = (DateTime)column.Value;
+						break;
+					}
+					case "CreationUserID" :
+					{
+						_CreationUserID = (int?)column.Value;
 						break;
 					}
 								}
@@ -224,6 +232,33 @@ namespace MOBOT.BHL.DataObjects
 		}
 		
 		#endregion CreationDate
+		
+		#region CreationUserID
+		
+		private int? _CreationUserID = null;
+		
+		/// <summary>
+		/// Column: CreationUserID;
+		/// DBMS data type: int; Nullable;
+		/// </summary>
+		[ColumnDefinition("CreationUserID", DbTargetType=SqlDbType.Int, Ordinal=5, NumericPrecision=10, IsNullable=true)]
+		public int? CreationUserID
+		{
+			get
+			{
+				return _CreationUserID;
+			}
+			set
+			{
+				if (_CreationUserID != value)
+				{
+					_CreationUserID = value;
+					_IsDirty = true;
+				}
+			}
+		}
+		
+		#endregion CreationUserID
 			
 		#endregion Properties
 
@@ -271,7 +306,8 @@ namespace MOBOT.BHL.DataObjects
 					o.MarcImportBatchID == MarcImportBatchID &&
 					GetComparisonString(o.FileName) == GetComparisonString(FileName) &&
 					GetComparisonString(o.InstitutionCode) == GetComparisonString(InstitutionCode) &&
-					o.CreationDate == CreationDate 
+					o.CreationDate == CreationDate &&
+					o.CreationUserID == CreationUserID 
 				)
 				{
 					o = null;
@@ -366,6 +402,7 @@ namespace MOBOT.BHL.DataObjects
 		
 		/// <summary>
 		/// Use when defining sort columns for a collection sort request.
+		/// For example where list is a instance of <see cref="CustomGenericList">, 
 		/// list.Sort(SortOrder.Ascending, __MarcImportBatch.SortColumn.MarcImportBatchID);
 		/// </summary>
 		[Serializable]
@@ -374,7 +411,8 @@ namespace MOBOT.BHL.DataObjects
 			public const string MarcImportBatchID = "MarcImportBatchID";	
 			public const string FileName = "FileName";	
 			public const string InstitutionCode = "InstitutionCode";	
-			public const string CreationDate = "CreationDate";
+			public const string CreationDate = "CreationDate";	
+			public const string CreationUserID = "CreationUserID";
 		}
 				
 		#endregion SortColumn

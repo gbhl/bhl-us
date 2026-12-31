@@ -331,6 +331,9 @@ namespace MOBOT.BHL.AdminWeb
                         _updated.Add(title);
                     }
 
+                    // Add Title ID to MARC record
+                    provider.MarcUpdateTitleID(marc.MarcID, title.TitleID);
+
                     // Update the record to indicate that the import has completed
                     provider.MarcUpdateStatusImported(marc.MarcID);
                 }

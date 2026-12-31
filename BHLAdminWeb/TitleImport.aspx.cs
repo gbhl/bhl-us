@@ -13,6 +13,9 @@ namespace MOBOT.BHL.AdminWeb
         {
             if (!IsPostBack)
             {
+                string feedbackRefererURL = (Request.UrlReferrer != null) ? Request.UrlReferrer.AbsoluteUri : "/";
+                ReferrerUrl.Value = feedbackRefererURL;
+
                 // Save the batch id
                 String batchID = Request.QueryString["id"] == null ? "" : Request.QueryString["id"].ToString();
 
@@ -23,7 +26,25 @@ namespace MOBOT.BHL.AdminWeb
                     this.ViewState.Add("BatchID", batchID);
 
                     BHLProvider provider = new BHLProvider();
-                    titlesList.DataSource = provider.MarcSelectPendingImport(Convert.ToInt32(batchID));
+                    List<DataObjects.Marc> marcList = provider.MarcSelectImportDetailsByBatchID(batchInt);
+
+                    // Disable Import/Cancel buttons if this batch has already been processed (successfully or unsuccessfully)
+                    bool batchComplete = false;
+                    foreach( DataObjects.Marc marc in marcList)
+                    {
+                        if (marc.MarcImportStatusID == 30 || marc.MarcImportStatusID == 99)
+                        {
+                            batchComplete = true;
+                            break;
+                        }
+                    }
+                    if (batchComplete)
+                    {
+                        importButton.Enabled = false;
+                        cancelButton.Enabled = false;
+                    }
+
+                    titlesList.DataSource = marcList;
                     titlesList.DataBind();
                 }
             }
@@ -64,7 +85,7 @@ namespace MOBOT.BHL.AdminWeb
             int batchID = this.ViewState["BatchID"] == null ? -1 : Convert.ToInt32(this.ViewState["BatchID"].ToString());
             if (new BHLProvider().MarcImportBatchDeleteAuto(batchID))
             {
-                Response.Redirect("TitleSearch.aspx");
+                Response.Redirect(ReferrerUrl.Value);
             }
             else
             {

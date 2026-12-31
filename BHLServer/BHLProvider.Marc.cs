@@ -29,6 +29,11 @@ namespace MOBOT.BHL.Server
             return new MarcDAL().MarcSelectForImportByBatchID(null, null, batchID);
         }
 
+        public List<Marc> MarcSelectImportDetailsByBatchID(int batchID)
+        {
+            return new MarcDAL().MarcSelectImportDetailsByBatchID(null, null, batchID);
+        }
+
         public bool MarcDeleteAuto(int marcID)
         {
             return new MarcDAL().MarcDeleteAuto(null, null, marcID);
@@ -92,6 +97,17 @@ namespace MOBOT.BHL.Server
         public void MarcUpdateStatusError(int marcID)
         {
             new MarcDAL().MarcUpdateStatusError(null, null, marcID);
+        }
+
+        public void MarcUpdateTitleID(int marcID, int titleID)
+        {
+            MarcDAL dal = new MarcDAL();
+            Marc marc = dal.MarcSelectAuto(null, null, marcID);
+            if (marc != null)
+            {
+                marc.TitleID = titleID;
+                dal.MarcUpdateAuto(null, null, marc);
+            }
         }
     }
 }

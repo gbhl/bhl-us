@@ -7,11 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace MOBOT.BHL.AdminWeb {
-    
-    
-    public partial class TitleImport {
-        
+namespace MOBOT.BHL.AdminWeb
+{
+
+
+    public partial class TitleImport
+    {
+
+        /// <summary>
+        /// ReferrerUrl control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField ReferrerUrl;
+
         /// <summary>
         /// errorControl control.
         /// </summary>
@@ -20,7 +31,7 @@ namespace MOBOT.BHL.AdminWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::MOBOT.BHL.AdminWeb.ErrorControl errorControl;
-        
+
         /// <summary>
         /// importButton control.
         /// </summary>
@@ -29,7 +40,7 @@ namespace MOBOT.BHL.AdminWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button importButton;
-        
+
         /// <summary>
         /// cancelButton control.
         /// </summary>
@@ -38,7 +49,7 @@ namespace MOBOT.BHL.AdminWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button cancelButton;
-        
+
         /// <summary>
         /// titlesList control.
         /// </summary>

@@ -1,5 +1,5 @@
 
-// Generated 1/5/2021 3:26:08 PM
+// Generated 12/31/2026 9:49:09 AM
 // Do not modify the contents of this code file.
 // This is part of a data access layer. 
 // This partial class MarcImportBatchDAL is based upon dbo.MarcImportBatch.
@@ -103,16 +103,16 @@ namespace MOBOT.BHL.DAL
 		{
 			return MarcImportBatchSelectAutoRaw( sqlConnection, sqlTransaction, "BHL", marcImportBatchID );
 		}
-		
-		/// <summary>
-		/// Select values from dbo.MarcImportBatch by primary key(s).
-		/// </summary>
-		/// <param name="sqlConnection">Sql connection or null.</param>
-		/// <param name="sqlTransaction">Sql transaction or null.</param>
-		/// <param name="connectionKeyName">Connection key name located in config file.</param>
-		/// <param name="marcImportBatchID"></param>
-		/// <returns>List&lt;CustomDataRow&gt;</returns>
-		public List<CustomDataRow> MarcImportBatchSelectAutoRaw(
+
+        /// <summary>
+        /// Select values from dbo.MarcImportBatch by primary key(s).
+        /// </summary>
+        /// <param name="sqlConnection">Sql connection or null.</param>
+        /// <param name="sqlTransaction">Sql transaction or null.</param>
+        /// <param name="connectionKeyName">Connection key name located in config file.</param>
+        /// <param name="marcImportBatchID"></param>
+        /// <returns>List&lt;CustomDataRow&gt;</returns>
+        public List<CustomDataRow> MarcImportBatchSelectAutoRaw(
 			SqlConnection sqlConnection, 
 			SqlTransaction sqlTransaction, 
 			string connectionKeyName,
@@ -139,14 +139,16 @@ namespace MOBOT.BHL.DAL
 		/// <param name="sqlTransaction">Sql transaction or null.</param>
 		/// <param name="fileName"></param>
 		/// <param name="institutionCode"></param>
+		/// <param name="creationUserID"></param>
 		/// <returns>Object of type MarcImportBatch.</returns>
 		public MarcImportBatch MarcImportBatchInsertAuto(
 			SqlConnection sqlConnection, 
 			SqlTransaction sqlTransaction, 
 			string fileName,
-			string institutionCode)
+			string institutionCode,
+			int? creationUserID)
 		{
-			return MarcImportBatchInsertAuto( sqlConnection, sqlTransaction, "BHL", fileName, institutionCode );
+			return MarcImportBatchInsertAuto( sqlConnection, sqlTransaction, "BHL", fileName, institutionCode, creationUserID );
 		}
 		
 		/// <summary>
@@ -157,13 +159,15 @@ namespace MOBOT.BHL.DAL
 		/// <param name="connectionKeyName">Connection key name located in config file.</param>
 		/// <param name="fileName"></param>
 		/// <param name="institutionCode"></param>
+		/// <param name="creationUserID"></param>
 		/// <returns>Object of type MarcImportBatch.</returns>
 		public MarcImportBatch MarcImportBatchInsertAuto(
 			SqlConnection sqlConnection, 
 			SqlTransaction sqlTransaction, 
 			string connectionKeyName,
 			string fileName,
-			string institutionCode)
+			string institutionCode,
+			int? creationUserID)
 		{
 			SqlConnection connection = CustomSqlHelper.CreateConnection(CustomSqlHelper.GetConnectionStringFromConnectionStrings(connectionKeyName), sqlConnection);
 			SqlTransaction transaction = sqlTransaction;
@@ -171,12 +175,13 @@ namespace MOBOT.BHL.DAL
 			using (SqlCommand command = CustomSqlHelper.CreateCommand("MarcImportBatchInsertAuto", connection, transaction, 
 				CustomSqlHelper.CreateOutputParameter("MarcImportBatchID", SqlDbType.Int, null, false),
 					CustomSqlHelper.CreateInputParameter("FileName", SqlDbType.NVarChar, 500, false, fileName),
-					CustomSqlHelper.CreateInputParameter("InstitutionCode", SqlDbType.NVarChar, 10, true, institutionCode), 
+					CustomSqlHelper.CreateInputParameter("InstitutionCode", SqlDbType.NVarChar, 10, true, institutionCode),
+					CustomSqlHelper.CreateInputParameter("CreationUserID", SqlDbType.Int, null, true, creationUserID), 
 					CustomSqlHelper.CreateReturnValueParameter("ReturnCode", SqlDbType.Int, null, false)))
 			{
 				using (CustomSqlHelper<MarcImportBatch> helper = new CustomSqlHelper<MarcImportBatch>())
 				{
-					List<MarcImportBatch> list = helper.ExecuteReader(command);
+                    List<MarcImportBatch> list = helper.ExecuteReader(command);
 					if (list.Count > 0)
 					{
 						MarcImportBatch o = list[0];
@@ -222,7 +227,8 @@ namespace MOBOT.BHL.DAL
 		{
 			return MarcImportBatchInsertAuto(sqlConnection, sqlTransaction, connectionKeyName,
 				value.FileName,
-				value.InstitutionCode);
+				value.InstitutionCode,
+				value.CreationUserID);
 		}
 		
 		#endregion ===== INSERT =====
@@ -335,7 +341,7 @@ namespace MOBOT.BHL.DAL
 			{
 				using (CustomSqlHelper<MarcImportBatch> helper = new CustomSqlHelper<MarcImportBatch>())
 				{
-					List<MarcImportBatch> list = helper.ExecuteReader(command);
+                    List<MarcImportBatch> list = helper.ExecuteReader(command);
 					if (list.Count > 0)
 					{
 						MarcImportBatch o = list[0];
@@ -401,9 +407,9 @@ namespace MOBOT.BHL.DAL
 		public CustomDataAccessStatus<MarcImportBatch> MarcImportBatchManageAuto(
 			SqlConnection sqlConnection, 
 			SqlTransaction sqlTransaction, 
-			MarcImportBatch value  )
+			MarcImportBatch value , int userId )
 		{
-			return MarcImportBatchManageAuto( sqlConnection, sqlTransaction, "BHL", value  );
+			return MarcImportBatchManageAuto( sqlConnection, sqlTransaction, "BHL", value , userId );
 		}
 		
 		/// <summary>
@@ -420,15 +426,16 @@ namespace MOBOT.BHL.DAL
 			SqlConnection sqlConnection, 
 			SqlTransaction sqlTransaction, 
 			string connectionKeyName,
-			MarcImportBatch value  )
+			MarcImportBatch value , int userId )
 		{
 			if (value.IsNew && !value.IsDeleted)
 			{
-				
+				value.CreationUserID = userId;
 				
 				MarcImportBatch returnValue = MarcImportBatchInsertAuto(sqlConnection, sqlTransaction, connectionKeyName,
 					value.FileName,
-						value.InstitutionCode);
+						value.InstitutionCode,
+						value.CreationUserID);
 				
 				return new CustomDataAccessStatus<MarcImportBatch>(
 					CustomDataAccessContext.Insert, 

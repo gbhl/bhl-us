@@ -2,6 +2,7 @@
 #region Using
 
 using System;
+using System.Runtime.CompilerServices;
 using CustomDataAccess;
 
 #endregion Using
@@ -12,6 +13,29 @@ namespace MOBOT.BHL.DataObjects
 	public class MarcImportBatch : __MarcImportBatch
     {
         #region Properties
+
+        public string BatchFileNameClean
+        {
+            get
+            {
+                int position = FileName.IndexOf('.');
+                int length = FileName.Length;
+                return FileName.Substring((position >= 0 && position != length - 1) ? position + 1 : 0);
+            }
+        }
+
+        private string _creationUser;
+
+        public string CreationUser
+        {
+            get { return _creationUser; }
+            set { _creationUser = value; }
+        }
+
+        public int Total
+        {
+            get { return _newBatch + _pendingImport + _complete + _error; }
+        }
 
         private int _newBatch;
 
@@ -88,6 +112,11 @@ namespace MOBOT.BHL.DataObjects
                             _institutionName = Utility.EmptyIfNull(column.Value);
                             break;
                         }
+                    case "CreationUser":
+                    {
+                        _creationUser = Utility.EmptyIfNull(column.Value);
+                        break;
+                    }                        
                 }
             }
 

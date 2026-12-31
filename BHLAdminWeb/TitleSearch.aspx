@@ -81,34 +81,15 @@
     <div id="fragment-2">  <!-- style="display:none" to disable -->
     
 	<span class="pageSubHeader">Import Titles From MARC</span>
-	<asp:Panel ID="importPanel" Height="130px" CssClass="box" DefaultButton="importButton" runat="server">
+	<asp:Panel ID="importPanel" Height="65px" CssClass="box" DefaultButton="importButton" runat="server">
 		<div id="importDiv">
 			<table cellpadding="3" class="SearchText">
 				<tr>
 					<td style="white-space: nowrap">
-						File:
+						MARCXML File:
 					</td>
 					<td>
 					    <asp:FileUpload ID="fileUpload" runat="server" Width="400px" />
-					</td>
-				</tr>
-				<tr>
-					<td style="white-space: nowrap">
-						Format:
-					</td>
-					<td>
-					    <asp:RadioButtonList ID="rdoType" runat="server" RepeatDirection="Horizontal">
-					        <asp:ListItem Enabled="False" Selected="False" Text="MARC21" Value="1"></asp:ListItem>
-					        <asp:ListItem Selected="True" Text="MARCXML" Value="2"></asp:ListItem>
-					    </asp:RadioButtonList>
-					</td>
-				</tr>
-				<tr>
-					<td style="white-space: nowrap">
-						Contributor:
-					</td>
-					<td>
-					    <asp:DropDownList ID="listInstitutions" runat="server" DataTextField="InstitutionName" DataValueField="InstitutionCode"></asp:DropDownList>
 					</td>
 				</tr>
 				<tr>

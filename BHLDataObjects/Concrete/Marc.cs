@@ -63,7 +63,23 @@ namespace MOBOT.BHL.DataObjects
             get { return _bhlShortTitle; }
             set { _bhlShortTitle = value; }
         }
-        
+
+        private int _marcImportStatusID;
+
+        public int MarcImportStatusID
+        {
+            get { return _marcImportStatusID; }
+            set { _marcImportStatusID = value; }
+        }
+
+        private string _statusDescription;
+
+        public string StatusDescription
+        {
+            get { return _statusDescription; }
+            set { _statusDescription = value; }
+        }
+
         #endregion
 
         #region ISet override
@@ -107,6 +123,16 @@ namespace MOBOT.BHL.DataObjects
                     case "BHLShortTitle":
                         {
                             _bhlShortTitle = Utility.EmptyIfNull(column.Value);
+                            break;
+                        }
+                    case "MarcImportStatusID":
+                        {
+                            _marcImportStatusID = Utility.ZeroIfNull(column.Value);
+                            break;
+                        }
+                    case "StatusDescription":
+                        {
+                            _statusDescription = Utility.EmptyIfNull(column.Value);
                             break;
                         }
                 }

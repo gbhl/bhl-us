@@ -1,8 +1,7 @@
-﻿using System.Web.Mvc;
+﻿using MOBOT.BHL.AdminWeb.ActionFilters;
 using MOBOT.BHL.AdminWeb.Models;
-using MOBOT.BHL.AdminWeb.ActionFilters;
 using MOBOT.BHL.AdminWeb.MVCServices;
-using static MOBOT.BHL.AdminWeb.Models.PermissionsTitlesModel;
+using System.Web.Mvc;
 
 namespace MOBOT.BHL.AdminWeb.Controllers
 {
@@ -137,6 +136,34 @@ namespace MOBOT.BHL.AdminWeb.Controllers
                 iDisplayLength, iDisplayStart, sortColumn, sSortDir_0);
             json.sEcho = sEcho;
             return Json(json, JsonRequestBehavior.AllowGet);
+        }
+
+        // GET: /Report/TitleImportHistory
+        [HttpGet]
+        public ActionResult TitleImportHistory()
+        {
+            TitleImportHistoryModel model = new TitleImportHistoryModel();
+            model.User = string.Empty;
+            model.ReportDateRange = "30";
+            TitleImportHistoryInit(model);
+            return View(model);
+        }
+
+        // POST: /Report/TitleImportHistory
+        [HttpPost]
+        public ActionResult TitleImportHistory(TitleImportHistoryModel model)
+        {
+            TitleImportHistoryInit(model);
+            return View(model);
+        }
+
+        private void TitleImportHistoryInit(TitleImportHistoryModel model)
+        {
+            TitleImportService service = new TitleImportService();
+            ViewBag.PageTitle += "Title Import History";
+            ViewBag.UserList = service.UserList();
+            ViewBag.ReportDateRangeList = service.ReportDateRangeList();
+            model.GetImportFileList();
         }
 
         //

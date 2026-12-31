@@ -69,6 +69,25 @@ namespace MOBOT.BHL.DAL
             }
         }
 
+        public List<Marc> MarcSelectImportDetailsByBatchID(
+            SqlConnection sqlConnection,
+            SqlTransaction sqlTransaction,
+            int batchID)
+        {
+            SqlConnection connection = CustomSqlHelper.CreateConnection(
+            CustomSqlHelper.GetConnectionStringFromConnectionStrings("BHL"), sqlConnection);
+            SqlTransaction transaction = sqlTransaction;
+            using (SqlCommand command = CustomSqlHelper.CreateCommand("dbo.MarcSelectImportDetailsByBatchID", connection, transaction,
+                CustomSqlHelper.CreateInputParameter("MarcImportBatchID", SqlDbType.Int, null, false, batchID)))
+            {
+                using (CustomSqlHelper<Marc> helper = new CustomSqlHelper<Marc>())
+                {
+                    List<Marc> list = helper.ExecuteReader(command);
+                    return (list);
+                }
+            }
+        }
+
         public Title MarcSelectTitleDetailsByMarcID(
             SqlConnection sqlConnection,
             SqlTransaction sqlTransaction,

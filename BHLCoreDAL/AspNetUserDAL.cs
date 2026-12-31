@@ -30,6 +30,16 @@ namespace MOBOT.BHL.DAL
             }
         }
 
+        public List<CustomDataRow> AspNetUserSelectWithMarcImportBatchFiles(SqlConnection sqlConnection, SqlTransaction sqlTransaction)
+        {
+            SqlConnection connection = CustomSqlHelper.CreateConnection(CustomSqlHelper.GetConnectionStringFromConnectionStrings("BHL"), sqlConnection);
+            SqlTransaction transaction = sqlTransaction;
+            using (SqlCommand command = CustomSqlHelper.CreateCommand("dbo.AspNetUserSelectWithMarcImportBatchFiles", connection, transaction))
+            {
+                return CustomSqlHelper.ExecuteReaderAndReturnRows(command);
+            }
+        }
+
         public List<CustomDataRow> AspNetUserSelectWithDoi(SqlConnection sqlConnection, SqlTransaction sqlTransaction)
         {
             SqlConnection connection = CustomSqlHelper.CreateConnection(CustomSqlHelper.GetConnectionStringFromConnectionStrings("BHL"), sqlConnection);
