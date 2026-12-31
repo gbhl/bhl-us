@@ -104,6 +104,8 @@ SELECT  i.ItemID
        ,ISNULL(i.Rights, '''')                      AS Rights
        ,ISNULL(i.DueDiligence, '''')                AS DueDiligence
        ,ISNULL(i.PossibleCopyrightStatus, '''')     AS PossibleCopyrightStatus
+	   ,i.NoMARCOk
+	   ,i.TitleID
        ,i.VirtualTitleID
        ,i.VirtualVolume
        ,i.IAAddedDate

@@ -3,6 +3,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
 	<title>BHL Admin</title>
+	<asp:ContentPlaceHolder ID="HeadContent" runat="server" />
 	<link rel="stylesheet" type="text/css" runat="server" id="link1" href="/styles/adminstyle.css?v=3" />
 	<link rel="icon" href="/favicon.ico" type="image/x-icon" />
 </head>

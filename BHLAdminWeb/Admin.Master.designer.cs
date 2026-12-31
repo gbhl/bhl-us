@@ -7,11 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace MOBOT.BHL.AdminWeb {
-    
-    
-    public partial class Admin {
-        
+namespace MOBOT.BHL.AdminWeb
+{
+
+
+    public partial class Admin
+    {
+
+        /// <summary>
+        /// HeadContent control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ContentPlaceHolder HeadContent;
+
         /// <summary>
         /// link1 control.
         /// </summary>
@@ -20,7 +31,7 @@ namespace MOBOT.BHL.AdminWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlLink link1;
-        
+
         /// <summary>
         /// body control.
         /// </summary>
@@ -29,7 +40,7 @@ namespace MOBOT.BHL.AdminWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl body;
-        
+
         /// <summary>
         /// masterForm control.
         /// </summary>
@@ -38,7 +49,7 @@ namespace MOBOT.BHL.AdminWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlForm masterForm;
-        
+
         /// <summary>
         /// debugModeDiv control.
         /// </summary>
@@ -47,7 +58,7 @@ namespace MOBOT.BHL.AdminWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl debugModeDiv;
-        
+
         /// <summary>
         /// accountlink control.
         /// </summary>
@@ -56,7 +67,7 @@ namespace MOBOT.BHL.AdminWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink accountlink;
-        
+
         /// <summary>
         /// loginLink control.
         /// </summary>
@@ -65,7 +76,7 @@ namespace MOBOT.BHL.AdminWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink loginLink;
-        
+
         /// <summary>
         /// litAdminAlert control.
         /// </summary>
@@ -74,7 +85,7 @@ namespace MOBOT.BHL.AdminWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litAdminAlert;
-        
+
         /// <summary>
         /// MainContentPlaceHolder control.
         /// </summary>

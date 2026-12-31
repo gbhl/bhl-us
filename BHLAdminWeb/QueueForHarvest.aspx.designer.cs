@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace MOBOT.BHL.AdminWeb {
-    
-    
-    public partial class QueueForHarvest {
-        
+namespace MOBOT.BHL.AdminWeb
+{
+
+
+    public partial class QueueForHarvest
+    {
+
         /// <summary>
         /// txtIdentifier control.
         /// </summary>
@@ -20,7 +22,25 @@ namespace MOBOT.BHL.AdminWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtIdentifier;
-        
+
+        /// <summary>
+        /// chkNoMarcOk control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBox chkNoMarcOk;
+
+        /// <summary>
+        /// txtTitleID control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTitleID;
+
         /// <summary>
         /// btnQueue control.
         /// </summary>
@@ -29,7 +49,7 @@ namespace MOBOT.BHL.AdminWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnQueue;
-        
+
         /// <summary>
         /// lblError control.
         /// </summary>

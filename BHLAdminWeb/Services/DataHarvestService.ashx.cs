@@ -23,7 +23,7 @@ namespace MOBOT.BHL.AdminWeb.Services
         {
             "IAIdentifier", "IAStatus", "BHLStatus", "Title", "Volume", "Year", "ImageCount",
             "HoldingInstitution", "Sponsor", "ScanningInstitution", "RightsHolder", "LicenseUrl",
-            "Rights", "DueDiligence", "CopyrightStatus", "VirtualTitleID", "VirtualVolume",
+            "Rights", "DueDiligence", "CopyrightStatus", "NoMarcOK", "TitleID", "VirtualTitleID", "VirtualVolume",
             "IACreated", "IAScanned", "IALastModified", "BHLCreated", "BHLLastDownload",
             "BHLProduction", "BHLLastModified", "CreatedUser", "LastModifiedUser"
         };
@@ -156,7 +156,8 @@ namespace MOBOT.BHL.AdminWeb.Services
                 item.IAIdentifier, item.ExternalStatus, item.Status, item.ShortTitle, item.Volume,
                 item.Year, item.ImageCount, item.HoldingInstitution, item.Sponsor,
                 item.ScanningInstitution, item.RightsHolder, item.LicenseUrl, item.Rights,
-                item.DueDiligence, item.PossibleCopyrightStatus, item.VirtualTitleID, item.VirtualVolume,
+                item.DueDiligence, item.PossibleCopyrightStatus, item.NoMARCOk, item.TitleID,
+                item.VirtualTitleID, item.VirtualVolume,
                 item.IAAddedDate.ToString(), item.ScanDate, item.IADateStamp.ToString(),
                 item.CreatedDate.ToString(), item.LastXMLDataHarvestDate.ToString(),
                 item.LastProductionDate.ToString(), item.LastModifiedDate.ToString(),

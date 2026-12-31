@@ -306,7 +306,7 @@ namespace MOBOT.BHLImport.Server
         /// <param name="userId"></param>
         /// <returns>Array of two elements. First element contains "true" or "false".  Second element 
         /// contains message detailing the success or error.</returns>
-        public string[] IAItemQueueForDownload(string iaIdentifier, string localFileFolder, int userId)
+        public string[] IAItemQueueForDownload(string iaIdentifier, string localFileFolder, bool NoMarcOk, string titleID, int userId)
         {
             string[] results = new string[2];
             string returnValue = "true";
@@ -326,6 +326,8 @@ namespace MOBOT.BHLImport.Server
                         IAIdentifier = iaIdentifier,
                         ItemStatusID = ITEMSTATUS_NEW,
                         LocalFileFolder = localFileFolder,
+                        NoMARCOk = (byte)(NoMarcOk ? 1 : 0),
+                        TitleID = titleID,
                         CreatedUserID = userId,
                         LastModifiedUserID = userId
                     };
